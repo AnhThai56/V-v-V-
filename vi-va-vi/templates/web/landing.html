@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% load static humanize %}
+{% block title %}{{ BRAND }} · Ăn đủ chất, chi đúng tiền{% endblock %}
+{% block bodyclass %}lp{% endblock %}
+{% block main %}
+<main class="lp">
+
+<section class="hero">
+  <div class="in hero-grid">
+    <div>
+      <p class="eyebrow">Thực đơn · Ngân sách · Dinh dưỡng</p>
+      <h1>Ăn đủ chất, chi đúng tiền cho cả nhà.</h1>
+      <p class="lead">Nhập số tiền, người trong nhà và đồ đang có. {{ BRAND }} lập thực đơn, loại món gây dị ứng, rồi chỉ chỗ mua rẻ nhất. AI tìm giá và công thức trên web, mọi con số đều kèm nguồn và ngày cập nhật.</p>
+      <div class="cta">
+        <a class="btn primary" href="{% url 'accounts:signup' %}">Dùng miễn phí</a>
+        <a class="btn" href="{% url 'accounts:login' %}">Xem bản demo</a>
+      </div>
+      <div class="trust">
+        <span>Tính riêng từng thành viên</span>
+        <span>Lọc dị ứng và nhiễm chéo</span>
+        <span>Số liệu có nguồn, có ngày</span>
+      </div>
+    </div>
+    <div class="mock" aria-label="Ví dụ một ngày thực đơn">
+      <div class="mock-h"><b>Thực đơn 2 người · hôm nay</b><span class="pill">Trong ngân sách</span></div>
+      <div class="mock-meals">
+        <div class="mock-meal"><img src="{% static 'img/d/chao_thit_bam.jpg' %}" alt="Cháo thịt bằm" loading="eager"><small>Sáng</small><span>Cháo thịt bằm</span></div>
+        <div class="mock-meal"><img src="{% static 'img/d/ga_kho_gung.jpg' %}" alt="Gà kho gừng" loading="eager"><small>Trưa</small><span>Gà kho gừng, canh rau ngót</span></div>
+        <div class="mock-meal"><img src="{% static 'img/d/dau_hu_sot_ca.jpg' %}" alt="Đậu hũ sốt cà" loading="eager"><small>Tối</small><span>Đậu hũ sốt cà, rau muống luộc</span></div>
+      </div>
+      <div class="mock-f">
+        <div><b>1.260</b><small>kcal · phần của vợ</small></div>
+        <div><b>1.940</b><small>kcal · phần của chồng</small></div>
+        <div><b>4 nơi</b><small>so giá, kèm ngày cập nhật</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="cach-hoat-dong">
+  <div class="in">
+    <p class="eyebrow">Cách hoạt động</p>
+    <h2>Bốn bước, mỗi bước có người chịu trách nhiệm rõ ràng</h2>
+    <p class="lead">AI chỉ lo việc đọc web. Phần tính toán dinh dưỡng, dị ứng và ngân sách do thuật toán trong hệ thống làm, nên cùng đầu vào luôn ra cùng kết quả.</p>
+    <div class="steps">
+      <div class="step"><h3>Nhập thông tin</h3><p>Ngân sách, số ngày, từng thành viên (tuổi, cân nặng, vận động), dị ứng và nguyên liệu đang có.</p></div>
+      <div class="step"><h3>AI tìm trên web</h3><p>Tìm giá ở Bách Hóa Xanh, Co.opmart, WinMart hoặc nguồn bạn tự thêm, và công thức món. Kết quả luôn kèm đường dẫn gốc.</p></div>
+      <div class="step"><h3>Hệ thống tính và tối ưu</h3><p>Loại món không an toàn, cân đối năng lượng từng người, chọn món vừa túi tiền, ưu tiên đồ sắp hết hạn.</p></div>
+      <div class="step"><h3>Đặt mua phương án rẻ nhất</h3><p>Một chạm chuyển cả danh sách đi chợ sang giỏ hàng siêu thị rẻ nhất, bạn vẫn trả đúng giá niêm yết.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="tinh-nang">
+  <div class="in">
+    <p class="eyebrow">Tính năng</p>
+    <h2>Mọi thứ cho bữa cơm nhà, từ kế hoạch đến giỏ hàng</h2>
+    <div class="feat">
+      <div class="feat-i"><div class="ic"><svg class="i"><use href="#i-list"/></svg></div><h3>Thực đơn theo từng thành viên</h3><p>Nhu cầu năng lượng tính riêng bằng công thức Mifflin-St Jeor, khẩu phần chia theo tỉ lệ nhu cầu của mỗi người.</p></div>
+      <div class="feat-i"><div class="ic"><svg class="i"><use href="#i-alert"/></svg></div><h3>Lọc dị ứng, kể cả nhiễm chéo</h3><p>Món có chất gây dị ứng bị loại cho cả nhà. Có thể loại cả món có nguy cơ nhiễm chéo, như dầu hào chứa hải sản.</p></div>
+      <div class="feat-i"><div class="ic"><svg class="i"><use href="#i-check"/></svg></div><h3>Dùng đồ đang có</h3><p>Gõ "6 quả trứng, 300g thịt ba rọi", hệ thống tự hiểu, trừ khỏi tiền đi chợ và nấu đồ sắp hết hạn trước.</p></div>
+      <div class="feat-i"><div class="ic"><svg class="i"><use href="#i-cart"/></svg></div><h3>So giá nhiều nơi, có ngày cập nhật</h3><p>Bách Hóa Xanh, Co.opmart, WinMart, chợ truyền thống. Mỗi giá ghi rõ ngày cập nhật và nguồn.</p></div>
+      <div class="feat-i"><div class="ic"><svg class="i"><use href="#i-send"/></svg></div><h3>Đặt mua một chạm</h3><p>Chuyển cả danh sách đi chợ sang giỏ hàng siêu thị rẻ nhất, thay cho việc tự nhặt từng món.</p></div>
+      <div class="feat-i"><div class="ic"><svg class="i"><use href="#i-spark"/></svg></div><h3>Trợ lý AI có trích dẫn</h3><p>Hỏi vì sao chọn món này, thay món gì cho rẻ hơn, bảo quản ra sao. Câu trả lời kèm nguồn, không bịa số.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="ai-co-nguon">
+  <div class="in split">
+    <div>
+      <p class="eyebrow">AI có trích dẫn</p>
+      <h2>Mỗi giá, mỗi công thức đều dẫn về trang gốc</h2>
+      <p class="lead">Bạn nhập danh sách nơi bán hoặc để hệ thống tìm. AI dùng tìm kiếm web của DeepSeek để tìm và đọc trang, rồi trích giá và công thức. Kết quả nào không có nguồn thì không được dùng để tính.</p>
+      <p class="lead">Bạn cũng có thể thêm nguồn riêng như một siêu thị gần nhà hay một blog nấu ăn bạn tin cậy.</p>
+    </div>
+    <div class="cite" aria-label="Ví dụ kết quả có nguồn">
+      <div class="cite-row"><span><b>Thịt ba rọi</b> · 1 kg</span><span class="num"><b>138.000đ</b></span></div>
+      <div class="cite-src">Nguồn: bachhoaxanh.com · cập nhật hôm nay <span class="pill gray">ví dụ minh họa</span></div>
+      <div class="cite-row"><span><b>Gà kho gừng</b> · công thức</span><span class="pill">6 nguyên liệu</span></div>
+      <div class="cite-src">Nguồn: trang công thức đã đọc · đối chiếu với bảng nguyên liệu trong hệ thống</div>
+      <div class="cite-row"><span>Giá từ web khác xa giá cũ</span><span class="pill warn">cần xác nhận</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="an-toan">
+  <div class="in">
+    <p class="eyebrow">An toàn trước tiên</p>
+    <h2>Hệ thống từ chối lập thực đơn khi chưa an toàn</h2>
+    <p class="lead">Thực đơn tự động không thay thế bác sĩ. Trong các trường hợp dưới đây, {{ BRAND }} không lập thực đơn và khuyên bạn gặp bác sĩ hoặc chuyên gia dinh dưỡng.</p>
+    <ul class="safe-list">
+      <li><b>Dưới 18 hoặc trên 50 tuổi</b>Công thức tính năng lượng của bản này chỉ áp dụng cho người trưởng thành trong độ tuổi 18 đến 50.</li>
+      <li><b>Đang mang thai hoặc cho con bú</b>Nhu cầu dinh dưỡng đặc biệt, cần chuyên gia theo dõi.</li>
+      <li><b>Bệnh mạn tính</b>Ví dụ đái tháo đường, bệnh thận: cần chế độ ăn do bác sĩ chỉ định.</li>
+      <li><b>Tiền sử dị ứng nghiêm trọng, hoặc dữ liệu chưa đủ</b>Sau khi lọc dị ứng mà không còn đủ món an toàn, hệ thống báo "dữ liệu hiện chưa đủ" thay vì đoán.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="alt" id="bep-an">
+  <div class="in split">
+    <div>
+      <p class="eyebrow">Dành cho bếp ăn</p>
+      <h2>Từ bữa cơm gia đình đến 50 đến 500 suất mỗi bữa</h2>
+      <p class="lead">Căng-tin trường học, ký túc xá, bếp ăn khu công nghiệp và tiệm cơm healthy dùng cùng thuật toán để lên thực đơn đủ chất, tính đúng lượng nguyên liệu cần nhập và giữ ngân sách mỗi ngày.</p>
+      <div class="cta" style="display:flex;gap:10px;margin-top:20px"><a class="btn primary" href="{% url 'web:pricing' %}#bep-an">Xem gói bếp ăn</a></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b>50–500</b><span>suất mỗi bữa</span></div>
+      <div class="kpi"><b>Theo tuần</b><span>thực đơn và đơn nhập hàng gộp</span></div>
+      <div class="kpi"><b>Chi phí / suất</b><span>so với ngân sách mỗi suất</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="bang-gia">
+  <div class="in">
+    <p class="eyebrow">Bảng giá</p>
+    <h2>Bắt đầu miễn phí, nâng cấp khi cần</h2>
+    {% include "web/_plans.html" %}
+  </div>
+</section>
+
+<section class="alt" id="hoi-dap">
+  <div class="in faq">
+    <p class="eyebrow">Hỏi đáp</p>
+    <h2>Câu hỏi thường gặp</h2>
+    <details><summary>Giá có phải giá thật không?</summary><p>Khi dùng AI tìm kiếm, giá lấy từ trang web gốc và ghi rõ nguồn, ngày cập nhật. Bản demo không có khóa AI sẽ dùng dữ liệu mẫu và ghi rõ là dữ liệu mẫu. Giá niêm yết luôn có thể khác lúc bạn ra cửa hàng.</p></details>
+    <details><summary>Tại sao các bạn có nút "Đặt mua phương án rẻ nhất"?</summary><p>Nút này chuyển danh sách đi chợ sang giỏ hàng của siêu thị rẻ nhất. Khi bạn mua qua nút này, siêu thị có thể trả {{ BRAND }} một khoản hoa hồng. Bạn vẫn trả đúng giá niêm yết. Thứ tự "rẻ nhất" chỉ dựa trên giá, hoa hồng không ảnh hưởng.</p></details>
+    <details><summary>AI có tự tính dinh dưỡng không?</summary><p>Không. AI chỉ tìm và đọc thông tin trên web. Năng lượng, đạm, béo, bột đường, dị ứng và ngân sách do thuật toán cố định tính, có thể kiểm tra lại.</p></details>
+    <details><summary>Có dùng được cho trẻ em, người lớn tuổi hoặc người có bệnh không?</summary><p>Thực đơn cá nhân chỉ dành cho người từ 18 đến 50 tuổi, không mang thai, không cho con bú, không có bệnh mạn tính hoặc tiền sử dị ứng nghiêm trọng. Các trường hợp còn lại hệ thống từ chối và khuyên hỏi bác sĩ hoặc chuyên gia dinh dưỡng.</p></details>
+    <details><summary>Bếp ăn tập thể có dùng cho học sinh được không?</summary><p>Mức năng lượng mỗi suất do bếp trưởng hoặc chuyên gia dinh dưỡng của đơn vị đặt ra. Với trường học, thực đơn nên được chuyên gia dinh dưỡng duyệt trước khi áp dụng.</p></details>
+  </div>
+</section>
+
+<section class="cta-end">
+  <div class="in">
+    <h2>Lên thực đơn tuần này trong vài phút</h2>
+    <div class="cta"><a class="btn primary" href="{% url 'accounts:signup' %}">Dùng miễn phí</a><a class="btn" href="{% url 'accounts:login' %}">Đăng nhập</a></div>
+    <p class="disclose">Công khai: khi bạn đặt mua qua nút "Đặt mua phương án rẻ nhất", siêu thị có thể trả {{ BRAND }} hoa hồng, bạn không mất thêm phí. Xếp hạng nơi mua rẻ nhất chỉ dựa trên giá.</p>
+  </div>
+</section>
+
+<footer class="lp-foot"><div class="in"><span>© {{ BRAND }} · Bản demo cuộc thi AI Economics</span><span>Thông tin dị ứng và dinh dưỡng chỉ để tham khảo, không thay thế tư vấn y tế.</span></div></footer>
+</main>
+{% endblock %}

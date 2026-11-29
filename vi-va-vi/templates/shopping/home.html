@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load vv %}
+{% block title %}Đi chợ · {{ BRAND }}{% endblock %}
+{% block content %}
+<div class="stack page-mid">
+  <div class="view-head"><div><h1>Đi chợ</h1><p>Danh sách đi chợ lấy từ thực đơn gần nhất. Đặt mua một chạm ở nơi rẻ nhất, bạn vẫn trả đúng giá niêm yết.</p></div>
+    <a class="btn" href="{% url 'shopping:analytics' %}">Chi tiêu theo tháng {% if not limits.monthly_analytics %}<span class="lock"><svg class="i"><use href="#i-lock"/></svg>Premium</span>{% endif %}</a></div>
+
+  {% if latest %}
+  <div class="panel"><div class="panel-b row" style="justify-content:space-between">
+    <div><h2>{{ latest.title|default:"Thực đơn gần nhất" }}</h2><p class="muted small">{{ latest.days }} ngày · {{ latest.people }} người · tiền đi chợ {{ latest.purchase|vnd }}</p></div>
+    <div class="row"><a class="btn" href="{% url 'planner:plan' latest.pk %}">Xem danh sách đi chợ</a>
+      <form method="post" action="{% url 'shopping:order' latest.pk %}">{% csrf_token %}<input type="hidden" name="mode" value="single"><button class="btn primary" type="submit"><svg class="i"><use href="#i-cart"/></svg> Đặt mua phương án rẻ nhất</button></form></div>
+  </div></div>
+  {% else %}
+  <div class="panel"><div class="panel-b"><p class="muted">Chưa có thực đơn. <a href="{% url 'planner:home' %}">Lập thực đơn</a> để có danh sách đi chợ.</p></div></div>
+  {% endif %}
+
+  <div class="panel"><div class="panel-h"><h2>Đơn đã tạo</h2></div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Mã</th><th>Nơi mua</th><th class="r">Tiền hàng</th><th class="r">Phí giao</th><th>Trạng thái</th><th></th></tr></thead><tbody>
+      {% for h in handoffs %}<tr><td>{{ h.ref_code }}{% if h.split_group %}<br><span class="small faint">nhóm {{ h.split_group }}</span>{% endif %}</td><td>{{ h.supplier.name }}</td><td class="r">{{ h.subtotal|vnd }}</td><td class="r">{{ h.delivery_fee|vnd }}</td>
+        <td><span class="pill {% if h.status == 'confirmed' %}{% elif h.status == 'cancelled' %}bad{% else %}warn{% endif %}">{{ h.get_status_display }}</span></td>
+        <td class="r"><a href="{% url 'shopping:cart' h.ref_code %}">Mở giỏ</a></td></tr>
+      {% empty %}<tr><td colspan="6" class="muted">Chưa có đơn nào.</td></tr>{% endfor %}
+    </tbody></table></div>
+  </div>
+</div>
+{% endblock %}

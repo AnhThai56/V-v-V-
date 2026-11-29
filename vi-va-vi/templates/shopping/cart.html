@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load vv %}
+{% block title %}Giỏ hàng {{ h.supplier.name }} · {{ BRAND }}{% endblock %}
+{% block content %}
+<div class="stack page-mid">
+  <div class="flash warning">Đây là trang giỏ hàng MÔ PHỎNG của {{ h.supplier.name }}. Bản demo chưa kết nối thật với siêu thị; khi có thỏa thuận đối tác, nút bên dưới sẽ chuyển sang giỏ hàng thật.</div>
+  <div class="view-head"><div><h1>Giỏ hàng {{ h.supplier.name }}</h1><p>Mã đơn {{ h.ref_code }} · <span class="pill {% if h.status == 'confirmed' %}{% elif h.status == 'cancelled' %}bad{% else %}warn{% endif %}">{{ h.get_status_display }}</span></p></div></div>
+
+  <div class="panel">
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Mặt hàng</th><th class="r">Số lượng</th><th class="r">Giá niêm yết</th></tr></thead><tbody>
+      {% for it in h.items %}<tr><td><img class="ithumb" src="{% ing_photo it.id %}" alt="" width="28" height="28" loading="lazy"> {{ it.name }}</td><td class="r">{{ it.qty }}</td><td class="r">{{ it.price|vnd }}</td></tr>{% endfor %}
+      <tr><td colspan="2" class="r">Tiền hàng</td><td class="r">{{ h.subtotal|vnd }}</td></tr>
+      <tr><td colspan="2" class="r">Phí giao hàng</td><td class="r">{% if h.delivery_fee %}{{ h.delivery_fee|vnd }}{% else %}miễn phí{% endif %}</td></tr>
+      <tr><td colspan="2" class="r"><b>Tổng thanh toán cho siêu thị</b></td><td class="r"><b>{{ total|vnd }}</b></td></tr>
+    </tbody></table></div>
+  </div>
+
+  <div class="panel"><div class="panel-b stack">
+    <p class="note">Bạn trả đúng giá niêm yết, {{ BRAND }} không thu thêm phí. Siêu thị có thể trả {{ BRAND }} hoa hồng khoảng {% widthratio h.commission_rate 1 100 %}% trên giá trị đơn (ước tính {{ h.est_commission|vnd }}, chỉ được ghi nhận khi đối tác xác nhận đơn).</p>
+    <form method="post" action="{% url 'shopping:cart_action' h.ref_code %}" class="row">{% csrf_token %}
+      {% if h.status == 'created' or h.status == 'opened' %}
+        <button class="btn" name="action" value="open" type="submit">Chuyển sang {{ h.supplier.site|default:"trang đối tác" }} (mô phỏng)</button>
+        <button class="btn primary" name="action" value="confirm" type="submit">Giả lập: đối tác xác nhận đơn</button>
+        <button class="btn" name="action" value="cancel" type="submit">Hủy giỏ</button>
+      {% elif h.status == 'confirmed' %}
+        <span class="pill">Đã xác nhận, hàng đã vào tủ lạnh</span> <a class="btn" href="{% url 'pantry:home' %}">Mở tủ lạnh</a>
+      {% endif %}
+      <a class="btn" href="{% url 'shopping:home' %}">Quay lại Đi chợ</a>
+    </form>
+  </div></div>
+</div>
+{% endblock %}

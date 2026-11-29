@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% load static vv %}
+{% block title %}Lập thực đơn · {{ BRAND }}{% endblock %}
+{% block content %}
+<div class="planner">
+  <aside class="side" aria-label="Thông tin đầu vào">
+    <form id="plan-form" class="panel form" method="post" action="{% url 'planner:run' %}" data-async data-target="#results"
+          data-max-members="{{ limits.max_members }}" data-acts="{{ activities|jsattr }}">
+      {% csrf_token %}
+      <div class="form-scroll">
+        <div class="form-head">
+          <h2>Thông tin đầu vào</h2>
+          <label class="field"><span>Kịch bản mẫu</span>
+            <select onchange="location.href='?preset='+this.value">
+              <option value="" {% if not preset_id %}selected{% endif %}>Lần nhập gần nhất</option>
+              {% for p in presets %}<option value="{{ p.id }}" {% if p.id == preset_id %}selected{% endif %}>{{ p.name }} · {{ p.note }}</option>{% endfor %}
+            </select>
+          </label>
+        </div>
+
+        <fieldset>
+          <legend>Ngân sách và khẩu phần</legend>
+          <label class="field"><span>Số tiền hiện có</span>
+            <div class="money"><input name="budget" type="text" inputmode="numeric" autocomplete="off" data-money value="{{ inp.budget }}"><em>đ</em></div>
+          </label>
+          <div class="grid-3">
+            <label class="field"><span>Số ngày</span><input name="days" type="number" min="1" max="14" value="{{ inp.days }}"></label>
+            <label class="field"><span>Bữa/ngày</span>
+              <select name="meals">{% for n in "123" %}<option value="{{ n }}" {% if inp.meals|stringformat:"s" == n %}selected{% endif %}>{{ n }}</option>{% endfor %}</select>
+            </label>
+            <label class="field"><span>Bắt đầu</span><input name="start" type="date" value="{{ inp.start }}"></label>
+          </div>
+          <p class="hint">Gói {{ limits.label }}: tối đa {{ limits.max_days }} ngày mỗi thực đơn.</p>
+          <label class="check"><input type="checkbox" name="snack" {% if inp.snack %}checked{% endif %}><span>Thêm 1 bữa ăn nhẹ mỗi ngày</span></label>
+          <label class="field"><span>Khu vực lấy giá</span>
+            <select name="region">{% for r in regions %}<option value="{{ r.id }}" {% if r.id == inp.region %}selected{% endif %}>{{ r.name }}</option>{% endfor %}</select>
+          </label>
+        </fieldset>
+
+        <fieldset id="fs-pantry">
+          <legend>Nguyên liệu đang có ở nhà</legend>
+          <p class="note">Đồ có sẵn được trừ khỏi tiền đi chợ, đồ sắp hết hạn được nấu trước.</p>
+          <label class="field"><span>Gõ nhanh nguyên liệu và số lượng</span>
+            <textarea id="f-pantry-text" name="pantry_text" rows="2" autocomplete="off" placeholder="Ví dụ: 6 quả trứng, 300g thịt ba rọi, 1 bó rau muống, nửa ký cà chua"></textarea>
+          </label>
+          <div class="row">
+            <button type="button" class="btn sm" data-post="{% url 'pantry:quick' %}" data-target="#pantry-box" data-include="#f-pantry-text" data-clear="#f-pantry-text">Thêm vào tủ lạnh</button>
+            <a class="small" href="{% url 'pantry:home' %}">Mở tủ lạnh</a>
+          </div>
+          <div id="pantry-box">{% include "pantry/_box.html" with items=pantry count=pantry_count %}</div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Thành viên trong nhà</legend>
+          <p class="note">Nhập riêng từng người để tính đúng nhu cầu năng lượng. Khẩu phần chia theo nhu cầu của mỗi người.</p>
+          {% if member_note %}<div class="flash info">{{ member_note }}</div>{% endif %}
+          {% if not is_premium %}<p class="note"><a class="lock" href="{% url 'accounts:upgrade' %}"><svg class="i"><use href="#i-lock"/></svg>Premium</a> quản lý tới {{ premium_limits.max_members }} thành viên. Gói {{ limits.label }}: {{ limits.max_members }} người.</p>{% endif %}
+          <div class="members" id="f-members">
+            {% for m in inp.members %}{% include "planner/_member.html" with idx=forloop.counter0 open=forloop.first %}{% endfor %}
+          </div>
+          <button type="button" class="btn sm" id="btn-member-add" data-url="{% url 'planner:member' %}">+ Thêm thành viên</button>
+        </fieldset>
+
+        <fieldset>
+          <legend>Dị ứng và kiểu ăn</legend>
+          <p class="note">Chọn dị ứng của bất kỳ ai trong nhà; món chứa các chất này bị loại cho cả nhà.</p>
+          <div class="checks">
+            {% for a in allergens %}<label class="check"><input type="checkbox" name="allergies" value="{{ a.id }}" {% if a.id in inp.allergies %}checked{% endif %}><span>{{ a.name }}</span></label>{% endfor %}
+          </div>
+          <label class="check"><input type="checkbox" name="strict" {% if inp.strict %}checked{% endif %}><span>Loại cả món có nguy cơ nhiễm chéo</span></label>
+          <label class="field"><span>Kiểu ăn</span>
+            <select name="style">{% for k, v in styles.items %}<option value="{{ k }}" {% if k == inp.style %}selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+          </label>
+        </fieldset>
+
+        <details class="fold">
+          <summary>Món thích và không thích {% if not limits.advanced_personalization %}<span class="lock"><svg class="i"><use href="#i-lock"/></svg>Premium</span>{% endif %}</summary>
+          <div class="fold-b">
+            {% if limits.advanced_personalization %}
+              <span class="note">Thích: được ưu tiên. Không thích: bị loại khỏi thực đơn.</span>
+              {% for g, label, ds in dish_groups %}
+                <h3 class="small" style="margin-top:8px">{{ label }}</h3>
+                {% for d in ds %}
+                  <label class="pref"><span>{{ d.name }}</span>
+                    <select name="pref_{{ d.id }}"><option value="">–</option><option value="like" {% if inp.prefs|get:d.id == "like" %}selected{% endif %}>Thích</option><option value="dislike" {% if inp.prefs|get:d.id == "dislike" %}selected{% endif %}>Không thích</option></select>
+                  </label>
+                {% endfor %}
+              {% endfor %}
+            {% else %}
+              <p class="note">Cá nhân hóa thực đơn nâng cao (món thích, món loại) dành cho Premium.</p>
+            {% endif %}
+          </div>
+        </details>
+
+        <fieldset id="fs-ai">
+          <legend>AI tự so giá sau khi lập thực đơn</legend>
+          <label class="check"><input type="checkbox" name="ai_auto" checked><span>Tự tìm giá và chọn sản phẩm rẻ nhất</span></label>
+          <p class="note">Thực đơn do thuật toán lập, AI không đổi món hay dinh dưỡng. Ngay sau đó AI tìm nhiều sản phẩm ở các nơi bán bên dưới cho các món đắt nhất, lọc đúng loại hàng rồi chọn rẻ nhất; kết quả hiện ở tab Đi chợ. {% if not ai_live %}Chưa có khóa AI nên là dữ liệu mẫu. {% endif %}Tính 1 lượt AI mỗi lần lập (còn {{ ai_quota.left }}/{{ ai_quota.limit }} hôm nay).</p>
+          <div class="checks">{% for s in ai_suppliers %}<label class="check"><input type="checkbox" name="ai_sup" value="{{ s.id }}" {% if forloop.counter0 < 2 %}checked{% endif %}><span>{{ s.name }}</span></label>{% endfor %}
+            <label class="check"><input type="checkbox" name="ai_own" value="1"><span>Nguồn riêng của tôi</span></label></div>
+          <label class="field"><span>Số món đắt nhất cần so</span><select name="ai_n"><option value="3">3 món</option><option value="5" selected>5 món</option>{% if ai_max_items > 5 %}<option value="8">8 món</option><option value="{{ ai_max_items }}">{{ ai_max_items }} món</option>{% endif %}</select></label>
+          <p class="note">Gói {{ limits.label }}: tối đa {{ ai_max_items }} món và {{ ai_max_provs }} nơi bán mỗi lần.</p>
+        </fieldset>
+
+        <details class="fold">
+          <summary>Thiết lập nâng cao</summary>
+          <div class="fold-b">
+            <label class="field"><span>Sai số ngân sách cho phép (đ)</span><input name="tolerance" type="number" min="0" step="1000" value="{{ inp.tolerance }}"></label>
+            <label class="check"><input type="checkbox" name="useMarket" {% if inp.useMarket %}checked{% endif %}><span>Áp dụng biến động giá từ tin thị trường</span></label>
+          </div>
+        </details>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn primary">Lập thực đơn</button>
+        <span class="hint">Còn {{ quota.left }}/{{ quota.limit }} lượt tháng này</span>
+      </div>
+    </form>
+  </aside>
+
+  <div class="results" id="results" aria-live="polite">
+    {% if record %}{% include "planner/_results.html" %}{% else %}
+      <div class="panel"><div class="panel-b empty">
+        <h2>Chưa có thực đơn</h2>
+        <p class="muted">Điền thông tin bên trái rồi bấm <b>Lập thực đơn</b>. Mọi tính toán dinh dưỡng, dị ứng và ngân sách do thuật toán cố định thực hiện, có thể kiểm tra lại.</p>
+      </div></div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/planner.js' %}"></script>{% endblock %}

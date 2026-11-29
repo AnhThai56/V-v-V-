@@ -1,0 +1,16 @@
+{% load vv %}
+<div class="dlg-in">
+  <div class="dlg-h"><h2 id="dlg-title">Chọn {{ role_label|lower }}</h2><button type="button" class="icon-btn" data-close aria-label="Đóng"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <p class="note">Chỉ hiện món đã qua bộ lọc dị ứng và kiểu ăn. Sắp theo chi phí mỗi người.</p>
+  <div class="pick-list">
+    {% for c in cands %}
+    <button type="button" class="pick {% if c.cur %}cur{% endif %}" data-post="{% url 'planner:pick' rec.pk %}" data-target="#results"
+            data-f-di="{{ di }}" data-f-mi="{{ mi }}" data-f-ii="{{ ii }}" data-f-dish="{{ c.dish.id }}">
+      <img class="dthumb" src="{% dish_photo c.dish.id %}" alt="" width="56" height="56" loading="lazy">
+      <span class="pick-t"><b>{{ c.dish.name }}</b><small>{{ c.kcal|num }} kcal · đạm {{ c.protein|num:1 }} g · {{ c.cost|vnd }}/người{% if c.used %} · đã có {{ c.used }} lần{% endif %}</small>
+        {% if c.has_stock %}<small class="fv">dùng được đồ có sẵn</small>{% endif %}</span>
+      {% if c.cur %}<em>đang chọn</em>{% endif %}
+    </button>
+    {% endfor %}
+  </div>
+</div>

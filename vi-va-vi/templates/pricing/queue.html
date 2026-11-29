@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load vv %}
+{% block title %}Giá chờ duyệt · {{ BRAND }}{% endblock %}
+{% block content %}
+<div class="stack">
+  <div class="view-head"><div><h1>Giá chờ duyệt</h1><p>Giá AI lấy từ web nhưng lệch xa giá tham chiếu, hoặc được ghi ở chế độ "chờ duyệt". Chỉ giá đã duyệt mới được dùng để lập thực đơn.</p></div></div>
+  {% include "pricing/_nav.html" with sub="queue" stats=stats %}
+  <form method="post" class="panel">{% csrf_token %}
+    <div class="panel-h"><h2>{{ total }} báo giá chờ</h2>
+      <div class="row"><button class="btn sm primary" name="act" value="approve" type="submit">Duyệt mục đã chọn</button><button class="btn sm" name="act" value="reject" type="submit">Từ chối mục đã chọn</button></div></div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th style="width:28px"><input type="checkbox" aria-label="Chọn tất cả" onclick="document.querySelectorAll('input[name=q]').forEach(c=>c.checked=this.checked)"></th><th>Nguyên liệu</th><th>Nơi bán</th><th class="r">Giá đề xuất</th><th class="r">Giá đang dùng</th><th class="r">Lệch</th><th>Nguồn và ghi chú</th></tr></thead><tbody>
+      {% for r in rows %}<tr>
+        <td><input type="checkbox" name="q" value="{{ r.q.pk }}" aria-label="Chọn"></td>
+        <td><a href="{% url 'pricing:ingredient' r.q.ingredient.code %}">{{ r.q.ingredient.name }}</a><br><span class="small faint">/{{ r.unit }}</span></td>
+        <td>{{ r.q.supplier.name }}</td><td class="r"><b>{{ r.q.price|vnd }}</b></td><td class="r">{% if r.cur %}{{ r.cur|vnd }}{% endif %}</td>
+        <td class="r">{% if r.change is not None %}{% if r.change > 0 %}+{% endif %}{{ r.change|num:0 }}%{% endif %}</td>
+        <td class="small">{% if r.q.source_url %}<a href="{{ r.q.source_url }}" target="_blank" rel="noopener noreferrer">{{ r.q.source_title|default:r.q.source_url|truncatechars:44 }}</a>{% endif %}<br><span class="faint">{{ r.q.observed_on|date:"d/m/Y" }} · {{ r.q.get_kind_display }}{% if r.q.note %} · {{ r.q.note }}{% endif %}</span></td></tr>
+      {% empty %}<tr><td colspan="7" class="muted">Không có báo giá nào chờ duyệt.</td></tr>{% endfor %}
+    </tbody></table></div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+# Lịch cho Linux không dùng Docker. Chép vào crontab (crontab -e) và sửa /opt/vivavi cho đúng thư mục dự án.
+# Giờ theo múi giờ của máy chủ.
+
+# Làm mới giá từ web lúc 6 giờ sáng mỗi ngày; giá về hàng chờ duyệt (cần DEEPSEEK_API_KEY trong .env).
+0 6 * * * cd /opt/vivavi && .venv/bin/python manage.py refresh_prices --scope stale --limit 30 --mode review >> /var/log/vivavi-refresh.log 2>&1
+
+# Sao lưu SQLite lúc 3 giờ sáng, giữ 14 bản (với PostgreSQL dùng pg_dump thay lệnh này).
+0 3 * * * cd /opt/vivavi && .venv/bin/python manage.py backup_db --keep 14 >> /var/log/vivavi-backup.log 2>&1
+
+# Chạy trong Docker Compose thì dịch vụ "jobs" đã làm cả hai việc này, không cần cron.

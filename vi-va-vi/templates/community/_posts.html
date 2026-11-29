@@ -1,0 +1,7 @@
+{% for p in posts %}
+<div class="panel post"><div class="panel-b">
+  <div class="row" style="justify-content:space-between"><b>{{ p.who }}</b><span class="faint small">{% if p.dist %}cách {{ p.dist }} m · {% endif %}{{ p.created_at|timesince }} trước</span></div>
+  <p style="margin-top:4px"><span class="pill gray">{{ p.get_type_display }}</span> {{ p.text }}</p>
+  <button type="button" class="post-reply link-btn small" onclick="var i=document.getElementById('chat-text');i.value='@{{ p.who|escapejs }} ';i.focus();">Nhắn tin</button>
+</div></div>
+{% empty %}<p class="muted">Chưa có tin nào.</p>{% endfor %}

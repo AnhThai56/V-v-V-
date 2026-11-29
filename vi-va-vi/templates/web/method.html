@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load vv %}
+{% block title %}Dữ liệu và phương pháp · {{ BRAND }}{% endblock %}
+{% block content %}
+<div class="stack">
+  <div class="view-head"><div><h1>Dữ liệu và phương pháp</h1>
+    <p>Số liệu lấy từ đâu, tính như thế nào và khi nào hệ thống từ chối. Mọi món được đề xuất đều lấy từ bảng công thức, hệ thống không tự bịa món.</p></div></div>
+  <div class="tabs" role="tablist">
+    {% for k, v in tabs %}<a class="tab" role="tab" href="?tab={{ k }}" aria-selected="{% if tab == k %}true{% else %}false{% endif %}">{{ v }}</a>{% endfor %}
+  </div>
+
+  {% if tab == 'phuong-phap' %}
+  <div class="cols-2">
+    <div class="panel"><div class="panel-h"><h2>Mục tiêu năng lượng và dinh dưỡng</h2></div><div class="panel-b stack">
+      <p><b>Năng lượng</b>: công thức Mifflin-St Jeor (Mifflin và cộng sự, 1990) tính chuyển hóa cơ bản, nhân hệ số vận động, rồi điều chỉnh theo mục tiêu (giảm 500 kcal, tăng 400 kcal). Người giảm cân không thấp hơn 1.200 kcal (nữ) hoặc 1.500 kcal (nam).</p>
+      <p><b>Phân loại BMI</b>: ngưỡng cho người châu Á của WHO Western Pacific, IASO và IOTF (2000), cùng hướng dẫn NHLBI/NIH (1998).</p>
+      <p><b>Tỉ lệ đạm, béo, bột đường</b>: bình thường 15/25/60, giảm cân 25/25/50, tăng cân 20/25/55 (% năng lượng), tham khảo Nhu cầu dinh dưỡng khuyến nghị của Viện Dinh dưỡng Việt Nam (2016).</p>
+      <p><b>Giá trị dinh dưỡng thực phẩm</b>: xấp xỉ trên 100 g ăn được, tham khảo Bảng thành phần thực phẩm Việt Nam (Viện Dinh dưỡng, 2007); cần đối chiếu bảng gốc trước khi dùng thật.</p>
+    </div></div>
+    <div class="panel"><div class="panel-h"><h2>Đề xuất món và tối ưu</h2></div><div class="panel-b stack">
+      <p>Có {{ n_dish }} món do nhóm biên soạn, mỗi món gồm các nguyên liệu trong {{ n_ing }} nguyên liệu của danh mục. Bước lọc loại món có dị ứng (kể cả thành phần ẩn như dầu hào) và món trái kiểu ăn.</p>
+      <p>Bước tối ưu chấm điểm từng bữa theo chi phí, đủ năng lượng và đạm, không lặp món, ưu tiên đồ có sẵn và đồ sắp hết hạn. Cùng đầu vào cho cùng kết quả; engine được kiểm thử đối chiếu với bản gốc trên 26 kịch bản.</p>
+      <p><b>Món lấy từ web</b> (AI) chỉ vào thực đơn sau khi được duyệt và khi mọi nguyên liệu chính khớp danh mục.</p>
+    </div></div>
+    <div class="panel"><div class="panel-h"><h2>Khi nào hệ thống từ chối</h2></div><div class="panel-b">
+      <ul class="refuse"><li>Người dưới 18 hoặc trên 50 tuổi.</li><li>Đang mang thai hoặc cho con bú.</li><li>Có bệnh mạn tính (ví dụ đái tháo đường, bệnh thận).</li><li>Có tiền sử dị ứng nghiêm trọng.</li><li>Sau khi lọc dị ứng không còn đủ món an toàn: báo "dữ liệu hiện chưa đủ".</li></ul>
+      <p class="mt">Các trường hợp đầu: không lập thực đơn, khuyến nghị gặp bác sĩ hoặc chuyên gia dinh dưỡng.</p>
+    </div></div>
+    <div class="panel"><div class="panel-h"><h2>Giá và nguồn AI</h2></div><div class="panel-b stack">
+      <p>Giá có 3 loại nguồn: <b>mô phỏng</b> (bảng giá mẫu quanh mặt bằng bán lẻ), <b>AI tìm trên web</b> (kèm đường dẫn và ngày) và <b>nhập tay</b>. Hiện có {{ ai_quotes }} báo giá từ AI đang dùng.</p>
+      <p>Mỗi giá AI phải: xuất hiện trong trang đã đọc, đổi đúng đơn vị, nằm trong khoảng 0,35 đến 3 lần giá tham chiếu (ngoài khoảng đó chờ xác nhận).</p>
+      <p>Khi bạn đặt mua qua nút "Đặt mua phương án rẻ nhất", siêu thị có thể trả hoa hồng; bạn trả đúng giá niêm yết và xếp hạng rẻ nhất chỉ dựa trên giá.</p>
+    </div></div>
+  </div>
+
+  {% elif tab == 'gia' %}
+  <div class="panel"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Nguyên liệu</th><th>Nhóm</th>{% for s in suppliers %}<th class="r">{{ s.name }}</th>{% endfor %}<th>Rẻ nhất</th></tr></thead><tbody>
+    {% for r in ing_rows %}<tr><td>{{ r.ing.name }} <span class="faint small">/{{ r.unit }}</span></td><td>{{ r.cat }}</td>
+      {% for s in suppliers %}<td class="r">{% for name, price, upd, meta in r.prices %}{% if name == s.name %}{{ price|vnd }}<br><span class="small faint">{% if upd == 0 %}hôm nay{% else %}{{ upd }} ngày{% endif %}{% if meta.kind == 'ai' %} · AI{% endif %}</span>{% endif %}{% endfor %}</td>{% endfor %}
+      <td>{{ r.best }}</td></tr>{% endfor %}
+  </tbody></table></div></div>
+  <p class="note">Giá mỗi kg, lít hoặc cái, đã quy về giá tham chiếu TP. Hồ Chí Minh. "AI" là báo giá lấy từ web có nguồn; còn lại là dữ liệu mô phỏng.</p>
+
+  {% elif tab == 'mon' %}
+  <div class="panel"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Món</th><th>Nhóm</th><th class="r">kcal</th><th class="r">Đạm (g)</th><th class="r">Chi phí/người</th><th>Nguồn</th></tr></thead><tbody>
+    {% for r in dish_rows %}<tr><td><button type="button" class="link-btn" data-dialog="{% url 'planner:dish' r.d.id %}">{{ r.d.name }}</button></td><td>{{ r.grp }}</td><td class="r">{{ r.kcal|num }}</td><td class="r">{{ r.protein|num:1 }}</td><td class="r">{{ r.cost|vnd }}</td>
+      <td class="small">{% if r.d.source_url %}<a href="{{ r.d.source_url }}" target="_blank" rel="noopener noreferrer">web</a>{% else %}nhóm biên soạn{% endif %}</td></tr>{% endfor %}
+  </tbody></table></div></div>
+
+  {% elif tab == 'di-ung' %}
+  <div class="panel"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Chất gây dị ứng</th><th>Có thể ẩn trong</th><th>Nguy cơ nhiễm chéo</th></tr></thead><tbody>
+    {% for a in allergens %}<tr><td><b>{{ a.name }}</b></td><td>{{ a.hidden }}</td><td>{{ a.cross }}</td></tr>{% endfor %}
+  </tbody></table></div></div>
+
+  {% elif tab == 'han-dung' %}
+  <div class="panel"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Loại thực phẩm</th><th class="r">Phòng</th><th class="r">Ngăn mát</th><th class="r">Ngăn đông</th><th>Cách bảo quản</th></tr></thead><tbody>
+    {% for code, s in storage.items %}<tr><td>{{ s.name }}</td><td class="r">{{ s.kho|default:"–" }}</td><td class="r">{{ s.mat|default:"–" }}</td><td class="r">{{ s.dong|default:"–" }}</td><td class="small">{{ s.tip }}</td></tr>{% endfor %}
+  </tbody></table></div></div>
+  <p class="note">Số ngày tham khảo; hạn in trên bao bì luôn được ưu tiên.</p>
+
+  {% else %}
+  <div class="panel"><div class="panel-b stack">
+    <p>Ảnh món ăn và nguyên liệu lấy từ Wikimedia Commons theo giấy phép CC0, CC BY, CC BY-SA hoặc phạm vi công cộng, đã cắt vuông và thu nhỏ. Khi dùng lại, giữ dòng ghi tác giả và giấy phép.</p>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ảnh</th><th>Tác giả</th><th>Giấy phép</th><th>Trang gốc</th></tr></thead><tbody id="photo-rows"></tbody></table></div>
+  </div></div>
+  <script>
+  (function () {
+    var P = window.BD_PHOTOS || {}, body = document.getElementById('photo-rows');
+    function cell(tr, text, href) { var td = document.createElement('td'); if (href) { var a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = text; td.appendChild(a); } else td.textContent = text; tr.appendChild(td); }
+    ['d', 'i'].forEach(function (k) {
+      Object.keys(P[k] || {}).forEach(function (id) {
+        var p = P[k][id], tr = document.createElement('tr');
+        cell(tr, (k === 'd' ? 'Món: ' : 'Nguyên liệu: ') + id.replace(/_/g, ' '));
+        cell(tr, p.by || ''); cell(tr, p.lic || '', p.licurl || ''); cell(tr, 'Wikimedia Commons', p.page || '');
+        body.appendChild(tr);
+      });
+    });
+  })();
+  </script>
+  {% endif %}
+</div>
+{% endblock %}

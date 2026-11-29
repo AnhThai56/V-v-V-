@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load vv %}
+{% block title %}Trợ lý AI · {{ BRAND }}{% endblock %}
+{% block content %}
+<div class="stack">
+  <div class="view-head"><div><h1>Trợ lý AI</h1>
+    <p>AI tìm và đọc web để cập nhật giá, lấy công thức và trả lời câu hỏi, luôn kèm đường dẫn nguồn. Phần tính dinh dưỡng, dị ứng và ngân sách do thuật toán cố định làm.</p></div>
+    <div>{% if live %}<span class="badge-live">AI thật · {{ AI_ENGINES }}</span>{% else %}<span class="badge-mock">Dữ liệu mẫu · chưa có khóa AI</span>{% endif %}</div></div>
+  {% if not live %}<div class="flash info">Chưa có khóa DeepSeek nên hệ thống chạy bằng dữ liệu mẫu có nhãn rõ ràng. Điền <code>DEEPSEEK_API_KEY</code> vào file <code>.env</code> (không dán khóa vào chat) rồi chạy <code>python manage.py ai_check</code> để bật AI thật.</div>{% endif %}
+
+  <div class="cols-2">
+    <div class="stack">
+      <div class="panel"><div class="panel-h"><h2>1. Cập nhật giá từ web</h2><span class="note">còn {{ lookup_quota.left }}/{{ lookup_quota.limit }} lượt hôm nay</span></div>
+        <form class="panel-b form-stack" method="post" action="{% url 'ai:price' %}" data-async data-target="#price-out" data-scroll="no">{% csrf_token %}
+          <div class="field"><span class="field-label">Nơi bán cần tìm giá</span>
+            <div class="checks">{% for s in suppliers %}<label class="check"><input type="checkbox" name="sup" value="{{ s.id }}" {% if forloop.counter0 < 2 %}checked{% endif %}><span>{{ s.name }}</span></label>{% endfor %}</div>
+            {% for s in sources %}{% if s.kind == 'price' and s.active %}<span class="note">+ nguồn riêng: {{ s.domain }}</span>{% endif %}{% endfor %}</div>
+          <div class="field"><span class="field-label">Nguyên liệu (tối đa 10)</span>
+            <div class="checks scroll-box">{% for i in ings %}<label class="check"><input type="checkbox" name="ing" value="{{ i.id }}" {% if i.id in default_ings %}checked{% endif %}><span>{{ i.name }}</span></label>{% endfor %}</div></div>
+          <button class="btn primary" type="submit"><svg class="i"><use href="#i-spark"/></svg> Tìm giá trên web</button>
+        </form>
+        <div id="price-out" class="panel-b" style="padding-top:0">{% for j in jobs %}{% if j.kind == 'price_refresh' and forloop.first %}{% include "ai/_job.html" with job=j live=live can_approve=can_approve applied=j.params.applied %}{% endif %}{% endfor %}</div>
+      </div>
+
+      <div class="panel"><div class="panel-h"><h2>2. Lấy món và công thức từ web</h2></div>
+        <form class="panel-b form-stack" method="post" action="{% url 'ai:recipe' %}" data-async data-target="#recipe-out" data-scroll="no">{% csrf_token %}
+          <label class="field"><span>Tên món</span><input type="text" name="query" maxlength="120" placeholder="Ví dụ: canh chua cá, gà kho gừng"></label>
+          <button class="btn primary" type="submit"><svg class="i"><use href="#i-spark"/></svg> Tìm công thức</button>
+        </form>
+        <div id="recipe-out" class="panel-b" style="padding-top:0"></div>
+        {% if pending %}
+        <div class="panel-b" style="padding-top:0"><h3>Món chờ duyệt</h3>
+          {% for d in pending %}<div class="row" style="justify-content:space-between;margin-top:6px"><span>{{ d.name }}{% if d.source_url %} <a class="small" href="{{ d.source_url }}" target="_blank" rel="noopener noreferrer">nguồn</a>{% else %} <span class="pill gray">mẫu</span>{% endif %}</span>
+            {% if can_approve %}<form method="post" action="{% url 'ai:review' d.pk %}" class="inline">{% csrf_token %}<button class="btn sm primary" name="act" value="approve">Duyệt</button> <button class="btn sm" name="act" value="reject">Từ chối</button></form>{% else %}<span class="pill warn">chờ nhân viên</span>{% endif %}</div>{% endfor %}
+        </div>{% endif %}
+      </div>
+
+      <div class="panel"><div class="panel-h"><h2>Nguồn riêng của bạn</h2></div>
+        <div class="panel-b stack">
+          <p class="note">Ngoài Bách Hóa Xanh, Co.opmart, WinMart, bạn có thể thêm siêu thị gần nhà hay blog nấu ăn bạn tin cậy; AI sẽ chỉ tìm trong các tên miền này.</p>
+          <form class="row" method="post" action="{% url 'ai:source_add' %}">{% csrf_token %}
+            <input type="text" name="domain" placeholder="cooponline.vn" aria-label="Tên miền" style="max-width:200px" required>
+            <select name="kind" aria-label="Loại" style="width:auto"><option value="price">Giá</option><option value="recipe">Công thức</option></select>
+            <button class="btn" type="submit">Thêm nguồn</button></form>
+          {% for s in sources %}<div class="row" style="justify-content:space-between"><span>{{ s.domain }} <span class="pill gray">{{ s.get_kind_display }}</span></span>
+            <form method="post" action="{% url 'ai:source_del' s.pk %}" class="inline">{% csrf_token %}<button class="icon-btn" aria-label="Xóa nguồn {{ s.domain }}"><svg class="i"><use href="#i-trash"/></svg></button></form></div>{% endfor %}
+        </div></div>
+    </div>
+
+    <div class="stack">
+      <div class="panel chat-box"><div class="panel-h"><h2>3. Hỏi trợ lý</h2>{% if not limits.ai_assistant %}<span class="lock"><svg class="i"><use href="#i-lock"/></svg>Tìm web: Premium</span>{% endif %}</div>
+        <div id="ai-chat">{% include "ai/_chat.html" with turns=turns chat_quota=chat_quota live=live %}</div></div>
+      <div class="panel"><div class="panel-b"><h3>AI làm gì và không làm gì</h3>
+        <ul class="small muted" style="padding-left:18px;margin:6px 0 0">
+          <li>AI tìm giá và công thức; số nào không xuất hiện trong trang đã đọc hoặc lệch quá xa giá tham chiếu thì bị loại hoặc chờ xác nhận.</li>
+          <li>Công thức lấy từ web vào trạng thái chờ duyệt, chỉ nhận khi mọi nguyên liệu chính khớp danh mục.</li>
+          <li>Câu hỏi về bệnh, thai kỳ, trẻ em: không trả lời, khuyên gặp bác sĩ hoặc chuyên gia dinh dưỡng.</li>
+          <li>Không gửi thông tin cá nhân (tên, tuổi, cân nặng, địa chỉ) cho dịch vụ AI.</li></ul></div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,4010 @@
+{
+ "suppliers": [
+  {
+   "id": "a",
+   "name": "Bách Hóa Xanh",
+   "bias": 0,
+   "online": true,
+   "site": "bachhoaxanh.com",
+   "commission": 0.05
+  },
+  {
+   "id": "b",
+   "name": "Co.opmart",
+   "bias": 0.03,
+   "online": true,
+   "site": "cooponline.vn",
+   "commission": 0.04
+  },
+  {
+   "id": "c",
+   "name": "WinMart",
+   "bias": 0.02,
+   "online": true,
+   "site": "winmart.vn",
+   "commission": 0.06
+  },
+  {
+   "id": "d",
+   "name": "Chợ truyền thống",
+   "bias": -0.04,
+   "online": false,
+   "site": "",
+   "commission": 0
+  }
+ ],
+ "regions": [
+  {
+   "id": "hcm",
+   "name": "TP. Hồ Chí Minh",
+   "mul": 1
+  },
+  {
+   "id": "hn",
+   "name": "Hà Nội",
+   "mul": 1.04
+  },
+  {
+   "id": "dn",
+   "name": "Đà Nẵng",
+   "mul": 0.97
+  },
+  {
+   "id": "ct",
+   "name": "Cần Thơ",
+   "mul": 0.95
+  }
+ ],
+ "cats": [
+  {
+   "id": "dam",
+   "label": "Thịt, cá, trứng, đậu"
+  },
+  {
+   "id": "rau",
+   "label": "Rau củ, nấm"
+  },
+  {
+   "id": "tinhbot",
+   "label": "Gạo, bún, tinh bột"
+  },
+  {
+   "id": "sua_tc",
+   "label": "Sữa & trái cây"
+  },
+  {
+   "id": "kho",
+   "label": "Đồ khô, hạt"
+  },
+  {
+   "id": "giavi",
+   "label": "Gia vị"
+  }
+ ],
+ "storage": {
+  "rau_la": {
+   "name": "Rau ăn lá, rau non",
+   "kho": 1,
+   "mat": 3,
+   "tip": "Không rửa trước khi cất. Bọc giấy hoặc khăn khô, cho vào túi có lỗ thoáng ở ngăn mát."
+  },
+  "cu_qua": {
+   "name": "Củ, quả cứng",
+   "kho": 10,
+   "mat": 14,
+   "tip": "Để nơi thoáng mát, tránh nắng. Bí đã cắt thì bọc màng thực phẩm, cất ngăn mát và dùng trong 3–5 ngày."
+  },
+  "qua_mem": {
+   "name": "Quả mọng nước (cà chua, dưa leo)",
+   "kho": 4,
+   "mat": 7,
+   "tip": "Cà chua để nhiệt độ phòng đến khi chín rồi mới cho ngăn mát. Dưa leo bọc khăn khô."
+  },
+  "thit": {
+   "name": "Thịt tươi",
+   "mat": 2,
+   "dong": 90,
+   "tip": "Chia phần vừa nấu một lần, bọc kín. Rã đông trong ngăn mát, không cấp đông lại."
+  },
+  "thit_xay": {
+   "name": "Thịt xay",
+   "mat": 1,
+   "dong": 60,
+   "tip": "Dễ hỏng nhất trong nhóm thịt: nấu trong ngày hoặc cấp đông ngay theo từng phần nhỏ."
+  },
+  "ca": {
+   "name": "Cá tươi",
+   "mat": 2,
+   "dong": 60,
+   "tip": "Làm sạch, để ráo, bọc kín. Ưu tiên nấu trong 1–2 ngày."
+  },
+  "haisan": {
+   "name": "Tôm, mực",
+   "mat": 1,
+   "dong": 60,
+   "tip": "Rửa sạch, để ráo, cấp đông nếu chưa nấu trong ngày."
+  },
+  "trung": {
+   "name": "Trứng",
+   "kho": 14,
+   "mat": 30,
+   "tip": "Không rửa trước khi cất. Đặt đầu nhọn xuống dưới, để trong hộp ở ngăn mát."
+  },
+  "dau_hu": {
+   "name": "Đậu hũ",
+   "mat": 3,
+   "tip": "Ngâm ngập nước sạch trong hộp kín, thay nước mỗi ngày."
+  },
+  "nam": {
+   "name": "Nấm tươi",
+   "mat": 3,
+   "tip": "Không rửa trước khi cất. Để trong túi giấy ở ngăn mát."
+  },
+  "sua": {
+   "name": "Sữa tươi",
+   "mat": 5,
+   "tip": "Sau khi mở nắp, đậy kín và dùng trong 2–3 ngày."
+  },
+  "sua_chua": {
+   "name": "Sữa chua",
+   "mat": 14,
+   "tip": "Luôn để ngăn mát, dùng trước hạn in trên hộp."
+  },
+  "tb_tuoi": {
+   "name": "Bún, bánh phở tươi",
+   "kho": 1,
+   "mat": 2,
+   "tip": "Nên dùng trong ngày. Nếu để qua đêm, cho ngăn mát và trụng nước sôi trước khi ăn."
+  },
+  "banh_mi": {
+   "name": "Bánh mì",
+   "kho": 2,
+   "dong": 30,
+   "tip": "Để nơi khô thoáng. Muốn để lâu thì cấp đông, khi ăn nướng lại."
+  },
+  "kho": {
+   "name": "Gạo, đồ khô, hạt",
+   "kho": 180,
+   "tip": "Đựng hộp kín, nơi khô ráo, tránh ẩm mốc và mọt."
+  },
+  "gia_vi": {
+   "name": "Gia vị đóng chai, gói",
+   "kho": 365,
+   "tip": "Đậy kín nắp sau khi dùng, tránh nơi ẩm nóng gần bếp."
+  },
+  "rau_gv": {
+   "name": "Hành, tỏi, sả, gừng",
+   "kho": 14,
+   "mat": 7,
+   "tip": "Tỏi, gừng để nơi khô thoáng. Hành lá cắt gốc, bọc khăn ẩm ở ngăn mát."
+  },
+  "trai_cay": {
+   "name": "Trái cây",
+   "kho": 4,
+   "mat": 7,
+   "tip": "Chuối để nhiệt độ phòng. Cam, đu đủ chín có thể cho ngăn mát để giữ lâu hơn."
+  }
+ },
+ "loc_label": {
+  "kho": "Nhiệt độ phòng",
+  "mat": "Ngăn mát",
+  "dong": "Ngăn đông"
+ },
+ "allergens": [
+  {
+   "id": "haisan",
+   "name": "Tôm, mực, hải sản có vỏ",
+   "hidden": "Dầu hào, mắm tôm, ruốc, một số loại bột nêm có chiết xuất tôm",
+   "cross": "Dùng chung thớt, dao, chảo hoặc dầu chiên với tôm, mực"
+  },
+  {
+   "id": "ca",
+   "name": "Cá",
+   "hidden": "Nước mắm, mắm nêm, chả cá",
+   "cross": "Chiên chung dầu với cá, nồi nước dùng có cá"
+  },
+  {
+   "id": "trung",
+   "name": "Trứng",
+   "hidden": "Mì trứng, bánh bông lan, sốt mayonnaise",
+   "cross": "Chảo chiên trứng, dụng cụ đánh trứng dùng chung"
+  },
+  {
+   "id": "sua",
+   "name": "Sữa",
+   "hidden": "Bơ, phô mai, kem, bánh mì sữa",
+   "cross": "Lò nướng bánh dùng chung"
+  },
+  {
+   "id": "dau_phong",
+   "name": "Đậu phộng",
+   "hidden": "Muối đậu phộng, nước chấm có đậu phộng, dầu phộng",
+   "cross": "Hạt điều, hạt rang thường chế biến chung dây chuyền với đậu phộng"
+  },
+  {
+   "id": "dau_nanh",
+   "name": "Đậu nành",
+   "hidden": "Đậu hũ, nước tương, tương hột, chao, sữa đậu nành",
+   "cross": "Chảo chiên đậu hũ dùng chung"
+  },
+  {
+   "id": "gluten",
+   "name": "Lúa mì / gluten",
+   "hidden": "Bánh mì, mì sợi, nước tương (thường lên men cùng lúa mì)",
+   "cross": "Yến mạch dễ nhiễm gluten nếu chế biến chung với lúa mì"
+  },
+  {
+   "id": "me",
+   "name": "Mè (vừng)",
+   "hidden": "Muối mè, dầu mè, bánh rắc mè",
+   "cross": "Bánh mì nướng chung lò với bánh có mè"
+  },
+  {
+   "id": "hat",
+   "name": "Hạt điều, hạnh nhân, óc chó",
+   "hidden": "Sữa hạt, bánh có hạt",
+   "cross": "Đóng gói chung dây chuyền với đậu phộng"
+  }
+ ],
+ "ing": [
+  {
+   "id": "thit_ba_roi",
+   "name": "Thịt ba rọi heo",
+   "cat": "dam",
+   "store": "thit",
+   "kind": "thit",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 145000,
+   "step": 50,
+   "n": {
+    "k": 260,
+    "p": 16.5,
+    "f": 21.5,
+    "c": 0,
+    "fb": 0
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 140500,
+    "b": 149500,
+    "c": 152500,
+    "d": 147000
+   },
+   "upd": {
+    "a": 1,
+    "b": 2,
+    "c": 3,
+    "d": 0
+   }
+  },
+  {
+   "id": "thit_nac_vai",
+   "name": "Thịt nạc vai heo",
+   "cat": "dam",
+   "store": "thit",
+   "kind": "thit",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 125000,
+   "step": 50,
+   "n": {
+    "k": 139,
+    "p": 19,
+    "f": 7,
+    "c": 0,
+    "fb": 0
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 122000,
+    "b": 121500,
+    "c": 131500,
+    "d": 119500
+   },
+   "upd": {
+    "a": 0,
+    "b": 3,
+    "c": 2,
+    "d": 1
+   }
+  },
+  {
+   "id": "thit_xay",
+   "name": "Thịt heo xay",
+   "cat": "dam",
+   "store": "thit_xay",
+   "kind": "thit",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 115000,
+   "step": 50,
+   "n": {
+    "k": 220,
+    "p": 17,
+    "f": 16.5,
+    "c": 0,
+    "fb": 0
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 121500,
+    "b": 115000,
+    "c": 117500,
+    "d": 113000
+   },
+   "upd": {
+    "a": 2,
+    "b": 2,
+    "c": 3,
+    "d": 0
+   }
+  },
+  {
+   "id": "suon_non",
+   "name": "Sườn non heo",
+   "cat": "dam",
+   "store": "thit",
+   "kind": "thit",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 170000,
+   "step": 50,
+   "n": {
+    "k": 230,
+    "p": 17.9,
+    "f": 17.5,
+    "c": 0,
+    "fb": 0
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 164000,
+    "b": 185000,
+    "c": 178000,
+    "d": 161000
+   },
+   "upd": {
+    "a": 3,
+    "b": 1,
+    "c": 3,
+    "d": 2
+   }
+  },
+  {
+   "id": "uc_ga",
+   "name": "Ức gà phi lê",
+   "cat": "dam",
+   "store": "thit",
+   "kind": "thit",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 95000,
+   "step": 50,
+   "n": {
+    "k": 120,
+    "p": 22.5,
+    "f": 2.6,
+    "c": 0,
+    "fb": 0
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 98000,
+    "b": 97500,
+    "c": 94000,
+    "d": 86000
+   },
+   "upd": {
+    "a": 3,
+    "b": 2,
+    "c": 1,
+    "d": 1
+   }
+  },
+  {
+   "id": "dui_ga",
+   "name": "Đùi gà góc tư",
+   "cat": "dam",
+   "store": "thit",
+   "kind": "thit",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 70000,
+   "step": 50,
+   "n": {
+    "k": 180,
+    "p": 18,
+    "f": 12,
+    "c": 0,
+    "fb": 0
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 73500,
+    "b": 73500,
+    "c": 70500,
+    "d": 65000
+   },
+   "upd": {
+    "a": 1,
+    "b": 3,
+    "c": 3,
+    "d": 1
+   }
+  },
+  {
+   "id": "thit_bo",
+   "name": "Thịt bò thăn",
+   "cat": "dam",
+   "store": "thit",
+   "kind": "thit",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 260000,
+   "step": 50,
+   "n": {
+    "k": 118,
+    "p": 21,
+    "f": 3.8,
+    "c": 0,
+    "fb": 0
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 272500,
+    "b": 271500,
+    "c": 261500,
+    "d": 240000
+   },
+   "upd": {
+    "a": 3,
+    "b": 1,
+    "c": 0,
+    "d": 3
+   }
+  },
+  {
+   "id": "ca_basa",
+   "name": "Cá basa phi lê",
+   "cat": "dam",
+   "store": "ca",
+   "kind": "ca",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 85000,
+   "step": 50,
+   "n": {
+    "k": 105,
+    "p": 15.2,
+    "f": 4.8,
+    "c": 0,
+    "fb": 0
+   },
+   "al": [
+    "ca"
+   ],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 85000,
+    "b": 90000,
+    "c": 91500,
+    "d": 79500
+   },
+   "upd": {
+    "a": 2,
+    "b": 3,
+    "c": 3,
+    "d": 0
+   }
+  },
+  {
+   "id": "ca_nuc",
+   "name": "Cá nục",
+   "cat": "dam",
+   "store": "ca",
+   "kind": "ca",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 75000,
+   "step": 50,
+   "n": {
+    "k": 111,
+    "p": 20.2,
+    "f": 3.3,
+    "c": 0,
+    "fb": 0
+   },
+   "al": [
+    "ca"
+   ],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 78500,
+    "b": 78500,
+    "c": 75500,
+    "d": 69000
+   },
+   "upd": {
+    "a": 0,
+    "b": 3,
+    "c": 2,
+    "d": 0
+   }
+  },
+  {
+   "id": "ca_ro_phi",
+   "name": "Cá rô phi",
+   "cat": "dam",
+   "store": "ca",
+   "kind": "ca",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 65000,
+   "step": 50,
+   "n": {
+    "k": 100,
+    "p": 19.7,
+    "f": 2.3,
+    "c": 0,
+    "fb": 0
+   },
+   "al": [
+    "ca"
+   ],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 61000,
+    "b": 65500,
+    "c": 66500,
+    "d": 64000
+   },
+   "upd": {
+    "a": 2,
+    "b": 0,
+    "c": 0,
+    "d": 1
+   }
+  },
+  {
+   "id": "tom_the",
+   "name": "Tôm thẻ",
+   "cat": "dam",
+   "store": "haisan",
+   "kind": "haisan",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 230000,
+   "step": 50,
+   "n": {
+    "k": 82,
+    "p": 17.6,
+    "f": 0.9,
+    "c": 0.9,
+    "fb": 0
+   },
+   "al": [
+    "haisan"
+   ],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 235000,
+    "b": 248500,
+    "c": 225500,
+    "d": 218000
+   },
+   "upd": {
+    "a": 0,
+    "b": 0,
+    "c": 1,
+    "d": 2
+   }
+  },
+  {
+   "id": "muc",
+   "name": "Mực ống",
+   "cat": "dam",
+   "store": "haisan",
+   "kind": "haisan",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 210000,
+   "step": 50,
+   "n": {
+    "k": 73,
+    "p": 16.3,
+    "f": 0.9,
+    "c": 0,
+    "fb": 0
+   },
+   "al": [
+    "haisan"
+   ],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 211500,
+    "b": 212000,
+    "c": 204000,
+    "d": 208000
+   },
+   "upd": {
+    "a": 0,
+    "b": 0,
+    "c": 2,
+    "d": 1
+   }
+  },
+  {
+   "id": "trung_ga",
+   "name": "Trứng gà",
+   "cat": "dam",
+   "store": "trung",
+   "kind": "trung",
+   "u": "quả",
+   "grams": 50,
+   "pricePer": 1,
+   "base": 3300,
+   "step": 1,
+   "n": {
+    "k": 166,
+    "p": 14.8,
+    "f": 11.6,
+    "c": 0.5,
+    "fb": 0
+   },
+   "al": [
+    "trung"
+   ],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 3500,
+    "b": 3500,
+    "c": 3300,
+    "d": 3100
+   },
+   "upd": {
+    "a": 2,
+    "b": 2,
+    "c": 1,
+    "d": 0
+   }
+  },
+  {
+   "id": "dau_hu",
+   "name": "Đậu hũ trắng",
+   "cat": "dam",
+   "store": "dau_hu",
+   "kind": "chay",
+   "u": "miếng",
+   "grams": 150,
+   "pricePer": 1,
+   "base": 5000,
+   "step": 1,
+   "n": {
+    "k": 95,
+    "p": 10.9,
+    "f": 5.4,
+    "c": 0.7,
+    "fb": 0.4
+   },
+   "al": [
+    "dau_nanh"
+   ],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 5000,
+    "b": 5300,
+    "c": 4800,
+    "d": 4700
+   },
+   "upd": {
+    "a": 1,
+    "b": 0,
+    "c": 0,
+    "d": 2
+   }
+  },
+  {
+   "id": "gao",
+   "name": "Gạo tẻ",
+   "cat": "tinhbot",
+   "store": "kho",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 20000,
+   "step": 500,
+   "n": {
+    "k": 344,
+    "p": 7.9,
+    "f": 1,
+    "c": 76.2,
+    "fb": 0.4
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 19000,
+    "b": 21500,
+    "c": 20500,
+    "d": 18500
+   },
+   "upd": {
+    "a": 2,
+    "b": 1,
+    "c": 0,
+    "d": 3
+   }
+  },
+  {
+   "id": "gao_lut",
+   "name": "Gạo lứt",
+   "cat": "tinhbot",
+   "store": "kho",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 42000,
+   "step": 500,
+   "n": {
+    "k": 346,
+    "p": 7.5,
+    "f": 2.5,
+    "c": 73,
+    "fb": 3.3
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 40000,
+    "b": 45000,
+    "c": 43500,
+    "d": 39000
+   },
+   "upd": {
+    "a": 3,
+    "b": 2,
+    "c": 1,
+    "d": 0
+   }
+  },
+  {
+   "id": "nep",
+   "name": "Gạo nếp",
+   "cat": "tinhbot",
+   "store": "kho",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 32000,
+   "step": 500,
+   "n": {
+    "k": 347,
+    "p": 8.6,
+    "f": 1.5,
+    "c": 74.9,
+    "fb": 0.6
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 31000,
+    "b": 34500,
+    "c": 33500,
+    "d": 30500
+   },
+   "upd": {
+    "a": 2,
+    "b": 0,
+    "c": 3,
+    "d": 2
+   }
+  },
+  {
+   "id": "bun",
+   "name": "Bún tươi",
+   "cat": "tinhbot",
+   "store": "tb_tuoi",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 22000,
+   "step": 100,
+   "n": {
+    "k": 110,
+    "p": 1.7,
+    "f": 0,
+    "c": 25.7,
+    "fb": 0.5
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 22000,
+    "b": 22000,
+    "c": 21000,
+    "d": 22000
+   },
+   "upd": {
+    "a": 1,
+    "b": 0,
+    "c": 3,
+    "d": 2
+   }
+  },
+  {
+   "id": "banh_pho",
+   "name": "Bánh phở tươi",
+   "cat": "tinhbot",
+   "store": "tb_tuoi",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 25000,
+   "step": 100,
+   "n": {
+    "k": 141,
+    "p": 3.2,
+    "f": 0,
+    "c": 32.1,
+    "fb": 0.4
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 23500,
+    "b": 26500,
+    "c": 25500,
+    "d": 23500
+   },
+   "upd": {
+    "a": 1,
+    "b": 0,
+    "c": 0,
+    "d": 2
+   }
+  },
+  {
+   "id": "mi_trung",
+   "name": "Mì trứng sợi khô",
+   "cat": "tinhbot",
+   "store": "kho",
+   "kind": "trung",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 60000,
+   "step": 250,
+   "n": {
+    "k": 349,
+    "p": 11.5,
+    "f": 2.5,
+    "c": 70.5,
+    "fb": 2.4
+   },
+   "al": [
+    "gluten",
+    "trung"
+   ],
+   "may": [],
+   "hidden": true,
+   "prices": {
+    "a": 59500,
+    "b": 59500,
+    "c": 64500,
+    "d": 58500
+   },
+   "upd": {
+    "a": 1,
+    "b": 0,
+    "c": 0,
+    "d": 1
+   }
+  },
+  {
+   "id": "banh_mi",
+   "name": "Bánh mì",
+   "cat": "tinhbot",
+   "store": "banh_mi",
+   "kind": "chay",
+   "u": "ổ",
+   "grams": 80,
+   "pricePer": 1,
+   "base": 4000,
+   "step": 1,
+   "n": {
+    "k": 249,
+    "p": 7.9,
+    "f": 0.8,
+    "c": 52.6,
+    "fb": 2
+   },
+   "al": [
+    "gluten"
+   ],
+   "may": [
+    "sua",
+    "trung",
+    "me"
+   ],
+   "hidden": true,
+   "prices": {
+    "a": 3800,
+    "b": 4100,
+    "c": 4100,
+    "d": 4000
+   },
+   "upd": {
+    "a": 3,
+    "b": 0,
+    "c": 2,
+    "d": 2
+   }
+  },
+  {
+   "id": "yen_mach",
+   "name": "Yến mạch cán dẹt",
+   "cat": "tinhbot",
+   "store": "kho",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 110000,
+   "step": 500,
+   "n": {
+    "k": 389,
+    "p": 16.9,
+    "f": 6.9,
+    "c": 66.3,
+    "fb": 10.6
+   },
+   "al": [],
+   "may": [
+    "gluten"
+   ],
+   "hidden": false,
+   "prices": {
+    "a": 108500,
+    "b": 115500,
+    "c": 117500,
+    "d": 101500
+   },
+   "upd": {
+    "a": 0,
+    "b": 0,
+    "c": 2,
+    "d": 3
+   }
+  },
+  {
+   "id": "khoai_lang",
+   "name": "Khoai lang",
+   "cat": "tinhbot",
+   "store": "cu_qua",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 25000,
+   "step": 250,
+   "n": {
+    "k": 119,
+    "p": 0.8,
+    "f": 0.2,
+    "c": 28.5,
+    "fb": 1.3
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 25500,
+    "b": 25000,
+    "c": 24000,
+    "d": 25000
+   },
+   "upd": {
+    "a": 1,
+    "b": 0,
+    "c": 3,
+    "d": 2
+   }
+  },
+  {
+   "id": "rau_muong",
+   "name": "Rau muống",
+   "cat": "rau",
+   "store": "rau_la",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 25000,
+   "step": 100,
+   "n": {
+    "k": 23,
+    "p": 3.2,
+    "f": 0,
+    "c": 2.5,
+    "fb": 1
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 26000,
+    "b": 26000,
+    "c": 25000,
+    "d": 22500
+   },
+   "upd": {
+    "a": 3,
+    "b": 2,
+    "c": 0,
+    "d": 3
+   }
+  },
+  {
+   "id": "cai_ngot",
+   "name": "Cải ngọt",
+   "cat": "rau",
+   "store": "rau_la",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 28000,
+   "step": 100,
+   "n": {
+    "k": 16,
+    "p": 1.7,
+    "f": 0,
+    "c": 2.1,
+    "fb": 1.8
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 28000,
+    "b": 30000,
+    "c": 27000,
+    "d": 26500
+   },
+   "upd": {
+    "a": 1,
+    "b": 3,
+    "c": 3,
+    "d": 1
+   }
+  },
+  {
+   "id": "rau_ngot",
+   "name": "Rau ngót",
+   "cat": "rau",
+   "store": "rau_la",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 32000,
+   "step": 100,
+   "n": {
+    "k": 35,
+    "p": 5.3,
+    "f": 0,
+    "c": 3.4,
+    "fb": 2.5
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 30500,
+    "b": 34000,
+    "c": 33000,
+    "d": 30000
+   },
+   "upd": {
+    "a": 2,
+    "b": 0,
+    "c": 0,
+    "d": 3
+   }
+  },
+  {
+   "id": "cai_thao",
+   "name": "Cải thảo",
+   "cat": "rau",
+   "store": "rau_la",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 24000,
+   "step": 250,
+   "n": {
+    "k": 16,
+    "p": 1.5,
+    "f": 0.2,
+    "c": 2.8,
+    "fb": 1.2
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 23500,
+    "b": 25000,
+    "c": 25500,
+    "d": 21500
+   },
+   "upd": {
+    "a": 2,
+    "b": 3,
+    "c": 0,
+    "d": 1
+   }
+  },
+  {
+   "id": "bap_cai",
+   "name": "Bắp cải",
+   "cat": "rau",
+   "store": "cu_qua",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 20000,
+   "step": 250,
+   "n": {
+    "k": 29,
+    "p": 1.8,
+    "f": 0.1,
+    "c": 5.3,
+    "fb": 1.6
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 20500,
+    "b": 20500,
+    "c": 20000,
+    "d": 19500
+   },
+   "upd": {
+    "a": 0,
+    "b": 2,
+    "c": 0,
+    "d": 3
+   }
+  },
+  {
+   "id": "bong_cai",
+   "name": "Bông cải xanh",
+   "cat": "rau",
+   "store": "rau_la",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 60000,
+   "step": 100,
+   "n": {
+    "k": 34,
+    "p": 2.8,
+    "f": 0.4,
+    "c": 6.6,
+    "fb": 2.6
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 63000,
+    "b": 61500,
+    "c": 61000,
+    "d": 61000
+   },
+   "upd": {
+    "a": 3,
+    "b": 0,
+    "c": 1,
+    "d": 3
+   }
+  },
+  {
+   "id": "bi_do",
+   "name": "Bí đỏ",
+   "cat": "rau",
+   "store": "cu_qua",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 22000,
+   "step": 250,
+   "n": {
+    "k": 27,
+    "p": 0.3,
+    "f": 0,
+    "c": 6.1,
+    "fb": 0.7
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 20500,
+    "b": 23500,
+    "c": 22500,
+    "d": 20500
+   },
+   "upd": {
+    "a": 3,
+    "b": 2,
+    "c": 2,
+    "d": 1
+   }
+  },
+  {
+   "id": "bi_xanh",
+   "name": "Bí xanh",
+   "cat": "rau",
+   "store": "cu_qua",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 18000,
+   "step": 250,
+   "n": {
+    "k": 12,
+    "p": 0.6,
+    "f": 0,
+    "c": 2.4,
+    "fb": 1
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 18500,
+    "b": 18500,
+    "c": 17500,
+    "d": 18000
+   },
+   "upd": {
+    "a": 0,
+    "b": 0,
+    "c": 2,
+    "d": 1
+   }
+  },
+  {
+   "id": "muop",
+   "name": "Mướp",
+   "cat": "rau",
+   "store": "cu_qua",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 26000,
+   "step": 100,
+   "n": {
+    "k": 17,
+    "p": 0.9,
+    "f": 0.1,
+    "c": 3,
+    "fb": 0.5
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 26500,
+    "b": 26500,
+    "c": 25500,
+    "d": 26500
+   },
+   "upd": {
+    "a": 2,
+    "b": 1,
+    "c": 0,
+    "d": 3
+   }
+  },
+  {
+   "id": "su_su",
+   "name": "Su su",
+   "cat": "rau",
+   "store": "cu_qua",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 20000,
+   "step": 100,
+   "n": {
+    "k": 18,
+    "p": 0.8,
+    "f": 0.1,
+    "c": 3.7,
+    "fb": 1
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 21000,
+    "b": 20500,
+    "c": 20000,
+    "d": 18000
+   },
+   "upd": {
+    "a": 3,
+    "b": 2,
+    "c": 1,
+    "d": 0
+   }
+  },
+  {
+   "id": "ca_rot",
+   "name": "Cà rốt",
+   "cat": "rau",
+   "store": "cu_qua",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 26000,
+   "step": 100,
+   "n": {
+    "k": 38,
+    "p": 1.5,
+    "f": 0,
+    "c": 8,
+    "fb": 1.2
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 27000,
+    "b": 25500,
+    "c": 26000,
+    "d": 25500
+   },
+   "upd": {
+    "a": 0,
+    "b": 1,
+    "c": 2,
+    "d": 0
+   }
+  },
+  {
+   "id": "khoai_tay",
+   "name": "Khoai tây",
+   "cat": "rau",
+   "store": "cu_qua",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 30000,
+   "step": 250,
+   "n": {
+    "k": 92,
+    "p": 2,
+    "f": 0.1,
+    "c": 20.9,
+    "fb": 1
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 29500,
+    "b": 29500,
+    "c": 32000,
+    "d": 29000
+   },
+   "upd": {
+    "a": 2,
+    "b": 1,
+    "c": 1,
+    "d": 0
+   }
+  },
+  {
+   "id": "ca_chua",
+   "name": "Cà chua",
+   "cat": "rau",
+   "store": "qua_mem",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 30000,
+   "step": 100,
+   "n": {
+    "k": 20,
+    "p": 0.6,
+    "f": 0,
+    "c": 4.2,
+    "fb": 0.8
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 30000,
+    "b": 32000,
+    "c": 32500,
+    "d": 28000
+   },
+   "upd": {
+    "a": 2,
+    "b": 0,
+    "c": 1,
+    "d": 1
+   }
+  },
+  {
+   "id": "dua_leo",
+   "name": "Dưa leo",
+   "cat": "rau",
+   "store": "qua_mem",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 25000,
+   "step": 100,
+   "n": {
+    "k": 15,
+    "p": 0.8,
+    "f": 0,
+    "c": 3,
+    "fb": 0.7
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 25500,
+    "b": 25500,
+    "c": 24500,
+    "d": 25000
+   },
+   "upd": {
+    "a": 2,
+    "b": 2,
+    "c": 2,
+    "d": 0
+   }
+  },
+  {
+   "id": "dau_que",
+   "name": "Đậu que",
+   "cat": "rau",
+   "store": "rau_la",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 35000,
+   "step": 100,
+   "n": {
+    "k": 35,
+    "p": 2.4,
+    "f": 0.2,
+    "c": 6,
+    "fb": 2.7
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 34500,
+    "b": 36500,
+    "c": 37000,
+    "d": 32500
+   },
+   "upd": {
+    "a": 3,
+    "b": 1,
+    "c": 1,
+    "d": 3
+   }
+  },
+  {
+   "id": "gia_do",
+   "name": "Giá đỗ",
+   "cat": "rau",
+   "store": "rau_la",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 20000,
+   "step": 100,
+   "n": {
+    "k": 43,
+    "p": 5.5,
+    "f": 0.2,
+    "c": 5.3,
+    "fb": 1.8
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 21000,
+    "b": 21000,
+    "c": 20500,
+    "d": 18500
+   },
+   "upd": {
+    "a": 1,
+    "b": 0,
+    "c": 3,
+    "d": 2
+   }
+  },
+  {
+   "id": "nam_rom",
+   "name": "Nấm rơm",
+   "cat": "rau",
+   "store": "nam",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 90000,
+   "step": 100,
+   "n": {
+    "k": 31,
+    "p": 3.6,
+    "f": 0.3,
+    "c": 3.2,
+    "fb": 1.5
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 89000,
+    "b": 88500,
+    "c": 96000,
+    "d": 88500
+   },
+   "upd": {
+    "a": 3,
+    "b": 3,
+    "c": 2,
+    "d": 1
+   }
+  },
+  {
+   "id": "chuoi",
+   "name": "Chuối",
+   "cat": "sua_tc",
+   "store": "trai_cay",
+   "kind": "chay",
+   "u": "quả",
+   "grams": 100,
+   "pricePer": 1,
+   "base": 3500,
+   "step": 1,
+   "n": {
+    "k": 97,
+    "p": 1.5,
+    "f": 0.2,
+    "c": 22,
+    "fb": 0.8
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 3500,
+    "b": 3700,
+    "c": 3400,
+    "d": 3300
+   },
+   "upd": {
+    "a": 0,
+    "b": 3,
+    "c": 1,
+    "d": 2
+   }
+  },
+  {
+   "id": "cam",
+   "name": "Cam sành",
+   "cat": "sua_tc",
+   "store": "trai_cay",
+   "kind": "chay",
+   "u": "quả",
+   "grams": 130,
+   "pricePer": 1,
+   "base": 8000,
+   "step": 1,
+   "n": {
+    "k": 38,
+    "p": 0.9,
+    "f": 0,
+    "c": 8.4,
+    "fb": 1.4
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 7700,
+    "b": 8700,
+    "c": 8400,
+    "d": 7600
+   },
+   "upd": {
+    "a": 1,
+    "b": 0,
+    "c": 3,
+    "d": 2
+   }
+  },
+  {
+   "id": "du_du",
+   "name": "Đu đủ chín",
+   "cat": "sua_tc",
+   "store": "trai_cay",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 25000,
+   "step": 500,
+   "n": {
+    "k": 35,
+    "p": 1,
+    "f": 0,
+    "c": 7.7,
+    "fb": 0.6
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 24500,
+    "b": 24500,
+    "c": 26500,
+    "d": 24000
+   },
+   "upd": {
+    "a": 1,
+    "b": 3,
+    "c": 1,
+    "d": 0
+   }
+  },
+  {
+   "id": "dua_hau",
+   "name": "Dưa hấu",
+   "cat": "sua_tc",
+   "store": "trai_cay",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 15000,
+   "step": 1000,
+   "n": {
+    "k": 16,
+    "p": 1.2,
+    "f": 0.2,
+    "c": 2.3,
+    "fb": 0.5
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 15000,
+    "b": 15000,
+    "c": 14500,
+    "d": 15000
+   },
+   "upd": {
+    "a": 0,
+    "b": 3,
+    "c": 1,
+    "d": 1
+   }
+  },
+  {
+   "id": "sua_tuoi",
+   "name": "Sữa tươi không đường",
+   "cat": "sua_tc",
+   "store": "sua",
+   "kind": "sua",
+   "u": "ml",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 38000,
+   "step": 180,
+   "n": {
+    "k": 61,
+    "p": 3.2,
+    "f": 3.3,
+    "c": 4.8,
+    "fb": 0
+   },
+   "al": [
+    "sua"
+   ],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 36500,
+    "b": 41000,
+    "c": 39500,
+    "d": 36000
+   },
+   "upd": {
+    "a": 0,
+    "b": 3,
+    "c": 2,
+    "d": 1
+   }
+  },
+  {
+   "id": "sua_chua",
+   "name": "Sữa chua có đường",
+   "cat": "sua_tc",
+   "store": "sua_chua",
+   "kind": "sua",
+   "u": "hộp",
+   "grams": 100,
+   "pricePer": 1,
+   "base": 6500,
+   "step": 1,
+   "n": {
+    "k": 88,
+    "p": 3.4,
+    "f": 3,
+    "c": 12,
+    "fb": 0
+   },
+   "al": [
+    "sua"
+   ],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 6600,
+    "b": 6600,
+    "c": 6400,
+    "d": 6500
+   },
+   "upd": {
+    "a": 3,
+    "b": 3,
+    "c": 1,
+    "d": 0
+   }
+  },
+  {
+   "id": "sua_dau_nanh",
+   "name": "Sữa đậu nành",
+   "cat": "sua_tc",
+   "store": "sua",
+   "kind": "chay",
+   "u": "hộp",
+   "grams": 200,
+   "pricePer": 1,
+   "base": 7000,
+   "step": 1,
+   "n": {
+    "k": 45,
+    "p": 3.1,
+    "f": 1.8,
+    "c": 4,
+    "fb": 0.4
+   },
+   "al": [
+    "dau_nanh"
+   ],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 6700,
+    "b": 7100,
+    "c": 7200,
+    "d": 7000
+   },
+   "upd": {
+    "a": 2,
+    "b": 1,
+    "c": 2,
+    "d": 3
+   }
+  },
+  {
+   "id": "dau_phong",
+   "name": "Đậu phộng",
+   "cat": "kho",
+   "store": "kho",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 65000,
+   "step": 100,
+   "n": {
+    "k": 573,
+    "p": 27.5,
+    "f": 44.5,
+    "c": 15.5,
+    "fb": 2.5
+   },
+   "al": [
+    "dau_phong"
+   ],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 64500,
+    "b": 65000,
+    "c": 70000,
+    "d": 63500
+   },
+   "upd": {
+    "a": 3,
+    "b": 0,
+    "c": 3,
+    "d": 1
+   }
+  },
+  {
+   "id": "hat_dieu",
+   "name": "Hạt điều rang",
+   "cat": "kho",
+   "store": "kho",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 350000,
+   "step": 100,
+   "n": {
+    "k": 553,
+    "p": 18.2,
+    "f": 43.9,
+    "c": 30.2,
+    "fb": 3.3
+   },
+   "al": [
+    "hat"
+   ],
+   "may": [
+    "dau_phong"
+   ],
+   "hidden": false,
+   "prices": {
+    "a": 361500,
+    "b": 360000,
+    "c": 346500,
+    "d": 355500
+   },
+   "upd": {
+    "a": 0,
+    "b": 2,
+    "c": 1,
+    "d": 2
+   }
+  },
+  {
+   "id": "dau_xanh",
+   "name": "Đậu xanh cà vỏ",
+   "cat": "kho",
+   "store": "kho",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 55000,
+   "step": 250,
+   "n": {
+    "k": 328,
+    "p": 23.4,
+    "f": 2.4,
+    "c": 53.1,
+    "fb": 4.7
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 52000,
+    "b": 55500,
+    "c": 56500,
+    "d": 55000
+   },
+   "upd": {
+    "a": 0,
+    "b": 1,
+    "c": 2,
+    "d": 3
+   }
+  },
+  {
+   "id": "me",
+   "name": "Mè rang",
+   "cat": "kho",
+   "store": "kho",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 120000,
+   "step": 100,
+   "n": {
+    "k": 573,
+    "p": 17.7,
+    "f": 49.7,
+    "c": 23.4,
+    "fb": 11.8
+   },
+   "al": [
+    "me"
+   ],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 125000,
+    "b": 117500,
+    "c": 120000,
+    "d": 116000
+   },
+   "upd": {
+    "a": 3,
+    "b": 1,
+    "c": 2,
+    "d": 2
+   }
+  },
+  {
+   "id": "dau_an",
+   "name": "Dầu ăn",
+   "cat": "giavi",
+   "store": "gia_vi",
+   "kind": "chay",
+   "u": "ml",
+   "grams": 0.92,
+   "pricePer": 1000,
+   "base": 52000,
+   "step": 1000,
+   "n": {
+    "k": 897,
+    "p": 0,
+    "f": 99.7,
+    "c": 0,
+    "fb": 0
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 54500,
+    "b": 51500,
+    "c": 52500,
+    "d": 51000
+   },
+   "upd": {
+    "a": 1,
+    "b": 1,
+    "c": 3,
+    "d": 3
+   }
+  },
+  {
+   "id": "nuoc_mam",
+   "name": "Nước mắm",
+   "cat": "giavi",
+   "store": "gia_vi",
+   "kind": "ca",
+   "u": "ml",
+   "grams": 1.2,
+   "pricePer": 1000,
+   "base": 60000,
+   "step": 500,
+   "n": {
+    "k": 35,
+    "p": 7,
+    "f": 0,
+    "c": 1.5,
+    "fb": 0
+   },
+   "al": [
+    "ca"
+   ],
+   "may": [],
+   "hidden": true,
+   "prices": {
+    "a": 62000,
+    "b": 62000,
+    "c": 59500,
+    "d": 61000
+   },
+   "upd": {
+    "a": 1,
+    "b": 3,
+    "c": 2,
+    "d": 1
+   }
+  },
+  {
+   "id": "nuoc_tuong",
+   "name": "Nước tương",
+   "cat": "giavi",
+   "store": "gia_vi",
+   "kind": "chay",
+   "u": "ml",
+   "grams": 1.1,
+   "pricePer": 1000,
+   "base": 40000,
+   "step": 500,
+   "n": {
+    "k": 53,
+    "p": 8,
+    "f": 0.1,
+    "c": 4.9,
+    "fb": 0
+   },
+   "al": [
+    "dau_nanh",
+    "gluten"
+   ],
+   "may": [],
+   "hidden": true,
+   "prices": {
+    "a": 38000,
+    "b": 43000,
+    "c": 41500,
+    "d": 38000
+   },
+   "upd": {
+    "a": 2,
+    "b": 2,
+    "c": 1,
+    "d": 0
+   }
+  },
+  {
+   "id": "dau_hao",
+   "name": "Dầu hào",
+   "cat": "giavi",
+   "store": "gia_vi",
+   "kind": "haisan",
+   "u": "ml",
+   "grams": 1.2,
+   "pricePer": 1000,
+   "base": 85000,
+   "step": 350,
+   "n": {
+    "k": 51,
+    "p": 1.4,
+    "f": 0.3,
+    "c": 10.9,
+    "fb": 0.3
+   },
+   "al": [
+    "haisan"
+   ],
+   "may": [],
+   "hidden": true,
+   "prices": {
+    "a": 81500,
+    "b": 91500,
+    "c": 88000,
+    "d": 80000
+   },
+   "upd": {
+    "a": 0,
+    "b": 0,
+    "c": 3,
+    "d": 2
+   }
+  },
+  {
+   "id": "duong",
+   "name": "Đường",
+   "cat": "giavi",
+   "store": "gia_vi",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 24000,
+   "step": 1000,
+   "n": {
+    "k": 397,
+    "p": 0,
+    "f": 0,
+    "c": 99.3,
+    "fb": 0
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 25000,
+    "b": 25000,
+    "c": 24000,
+    "d": 22000
+   },
+   "upd": {
+    "a": 3,
+    "b": 0,
+    "c": 0,
+    "d": 3
+   }
+  },
+  {
+   "id": "muoi",
+   "name": "Muối",
+   "cat": "giavi",
+   "store": "gia_vi",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 8000,
+   "step": 500,
+   "n": {
+    "k": 0,
+    "p": 0,
+    "f": 0,
+    "c": 0,
+    "fb": 0
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 8000,
+    "b": 8500,
+    "c": 8000,
+    "d": 7500
+   },
+   "upd": {
+    "a": 2,
+    "b": 3,
+    "c": 0,
+    "d": 1
+   }
+  },
+  {
+   "id": "tieu",
+   "name": "Tiêu xay",
+   "cat": "giavi",
+   "store": "gia_vi",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 400000,
+   "step": 50,
+   "n": {
+    "k": 251,
+    "p": 10.4,
+    "f": 3.3,
+    "c": 64,
+    "fb": 25
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 384500,
+    "b": 433000,
+    "c": 417500,
+    "d": 377500
+   },
+   "upd": {
+    "a": 1,
+    "b": 1,
+    "c": 3,
+    "d": 2
+   }
+  },
+  {
+   "id": "toi",
+   "name": "Tỏi",
+   "cat": "giavi",
+   "store": "rau_gv",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 70000,
+   "step": 100,
+   "n": {
+    "k": 121,
+    "p": 6,
+    "f": 0.5,
+    "c": 23.5,
+    "fb": 1.5
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 68000,
+    "b": 72000,
+    "c": 73500,
+    "d": 71000
+   },
+   "upd": {
+    "a": 3,
+    "b": 1,
+    "c": 2,
+    "d": 3
+   }
+  },
+  {
+   "id": "hanh_la",
+   "name": "Hành lá",
+   "cat": "giavi",
+   "store": "rau_gv",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 50000,
+   "step": 50,
+   "n": {
+    "k": 22,
+    "p": 1.3,
+    "f": 0,
+    "c": 4.3,
+    "fb": 0.9
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 52500,
+    "b": 52500,
+    "c": 50500,
+    "d": 46500
+   },
+   "upd": {
+    "a": 3,
+    "b": 2,
+    "c": 1,
+    "d": 0
+   }
+  },
+  {
+   "id": "sa",
+   "name": "Sả",
+   "cat": "giavi",
+   "store": "rau_gv",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 30000,
+   "step": 50,
+   "n": {
+    "k": 99,
+    "p": 1.8,
+    "f": 0.5,
+    "c": 25.3,
+    "fb": 0
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 28500,
+    "b": 30500,
+    "c": 31000,
+    "d": 30000
+   },
+   "upd": {
+    "a": 1,
+    "b": 1,
+    "c": 3,
+    "d": 0
+   }
+  },
+  {
+   "id": "gung",
+   "name": "Gừng",
+   "cat": "giavi",
+   "store": "rau_gv",
+   "kind": "chay",
+   "u": "g",
+   "grams": 1,
+   "pricePer": 1000,
+   "base": 60000,
+   "step": 50,
+   "n": {
+    "k": 80,
+    "p": 1.8,
+    "f": 0.8,
+    "c": 17.8,
+    "fb": 2
+   },
+   "al": [],
+   "may": [],
+   "hidden": false,
+   "prices": {
+    "a": 63000,
+    "b": 63000,
+    "c": 60500,
+    "d": 55000
+   },
+   "upd": {
+    "a": 0,
+    "b": 0,
+    "c": 3,
+    "d": 0
+   }
+  }
+ ],
+ "dishes": [
+  {
+   "id": "com_trang",
+   "name": "Cơm trắng",
+   "grp": "tb",
+   "sub": "com",
+   "src": "-",
+   "items": [
+    [
+     "gao",
+     90
+    ]
+   ],
+   "steps": "Vo gạo 1–2 lần, nấu với tỉ lệ nước khoảng 1 : 1,2."
+  },
+  {
+   "id": "com_gao_lut",
+   "name": "Cơm gạo lứt",
+   "grp": "tb",
+   "sub": "com",
+   "src": "-",
+   "items": [
+    [
+     "gao_lut",
+     90
+    ]
+   ],
+   "steps": "Ngâm gạo lứt 1–2 giờ, nấu với tỉ lệ nước khoảng 1 : 1,6."
+  },
+  {
+   "id": "khoai_lang_luoc",
+   "name": "Khoai lang luộc",
+   "grp": "tb",
+   "sub": "cu",
+   "src": "-",
+   "items": [
+    [
+     "khoai_lang",
+     250
+    ]
+   ],
+   "steps": "Rửa sạch, luộc hoặc hấp 20–25 phút đến khi chín mềm."
+  },
+  {
+   "id": "bun_tuoi",
+   "name": "Bún tươi",
+   "grp": "tb",
+   "sub": "bun",
+   "src": "-",
+   "items": [
+    [
+     "bun",
+     220
+    ]
+   ],
+   "steps": "Trụng bún qua nước sôi, để ráo."
+  },
+  {
+   "id": "thit_kho_trung",
+   "name": "Thịt kho trứng",
+   "grp": "man",
+   "sub": "kho",
+   "src": "heo",
+   "items": [
+    [
+     "thit_ba_roi",
+     70
+    ],
+    [
+     "trung_ga",
+     1
+    ],
+    [
+     "nuoc_mam",
+     10
+    ],
+    [
+     "duong",
+     5
+    ],
+    [
+     "hanh_la",
+     3
+    ]
+   ],
+   "steps": "Trứng luộc bóc vỏ. Thịt ướp nước mắm, đường 15 phút, thắng màu rồi kho liu riu cùng trứng 40 phút."
+  },
+  {
+   "id": "thit_luoc",
+   "name": "Thịt heo luộc chấm mắm tỏi",
+   "grp": "man",
+   "sub": "luoc",
+   "src": "heo",
+   "items": [
+    [
+     "thit_nac_vai",
+     100
+    ],
+    [
+     "nuoc_mam",
+     10
+    ],
+    [
+     "toi",
+     3
+    ]
+   ],
+   "steps": "Luộc thịt với chút muối 20–25 phút, thái mỏng. Pha nước mắm tỏi để chấm."
+  },
+  {
+   "id": "thit_bam_rim",
+   "name": "Thịt băm rim tiêu",
+   "grp": "man",
+   "sub": "rim",
+   "src": "heo",
+   "items": [
+    [
+     "thit_xay",
+     90
+    ],
+    [
+     "nuoc_mam",
+     10
+    ],
+    [
+     "duong",
+     5
+    ],
+    [
+     "hanh_la",
+     5
+    ],
+    [
+     "tieu",
+     1
+    ],
+    [
+     "dau_an",
+     5
+    ]
+   ],
+   "steps": "Phi thơm hành, cho thịt vào đảo săn, nêm nước mắm, đường, rim nhỏ lửa đến khi sệt, rắc tiêu."
+  },
+  {
+   "id": "suon_ram",
+   "name": "Sườn ram mặn",
+   "grp": "man",
+   "sub": "rim",
+   "src": "heo",
+   "items": [
+    [
+     "suon_non",
+     120
+    ],
+    [
+     "nuoc_mam",
+     10
+    ],
+    [
+     "duong",
+     8
+    ],
+    [
+     "toi",
+     5
+    ],
+    [
+     "dau_an",
+     5
+    ]
+   ],
+   "steps": "Chặt sườn, chần sơ. Chiên vàng rồi ram với nước mắm, đường, tỏi đến khi keo lại."
+  },
+  {
+   "id": "ga_kho_gung",
+   "name": "Gà kho gừng",
+   "grp": "man",
+   "sub": "kho",
+   "src": "ga",
+   "items": [
+    [
+     "dui_ga",
+     130
+    ],
+    [
+     "gung",
+     10
+    ],
+    [
+     "nuoc_mam",
+     10
+    ],
+    [
+     "duong",
+     5
+    ],
+    [
+     "dau_an",
+     5
+    ]
+   ],
+   "steps": "Ướp gà với nước mắm, gừng thái sợi 20 phút. Xào săn rồi kho nhỏ lửa 20 phút."
+  },
+  {
+   "id": "uc_ga_ap_chao",
+   "name": "Ức gà áp chảo",
+   "grp": "man",
+   "sub": "chien",
+   "src": "ga",
+   "items": [
+    [
+     "uc_ga",
+     130
+    ],
+    [
+     "dau_an",
+     5
+    ],
+    [
+     "toi",
+     5
+    ],
+    [
+     "tieu",
+     1
+    ],
+    [
+     "muoi",
+     1
+    ]
+   ],
+   "steps": "Ướp ức gà với tỏi, tiêu, muối. Áp chảo lửa vừa mỗi mặt 5–6 phút, nghỉ 3 phút rồi thái."
+  },
+  {
+   "id": "ga_xao_sa",
+   "name": "Gà xào sả ớt",
+   "grp": "man",
+   "sub": "xao",
+   "src": "ga",
+   "items": [
+    [
+     "dui_ga",
+     120
+    ],
+    [
+     "sa",
+     20
+    ],
+    [
+     "nuoc_mam",
+     8
+    ],
+    [
+     "dau_an",
+     8
+    ]
+   ],
+   "steps": "Phi sả băm thơm, cho gà vào xào săn, nêm nước mắm, đảo đến khi gà chín vàng."
+  },
+  {
+   "id": "bo_xao_dau_que",
+   "name": "Bò xào đậu que",
+   "grp": "man",
+   "sub": "xao",
+   "src": "bo",
+   "items": [
+    [
+     "thit_bo",
+     80
+    ],
+    [
+     "dau_que",
+     80
+    ],
+    [
+     "toi",
+     5
+    ],
+    [
+     "dau_an",
+     8
+    ],
+    [
+     "dau_hao",
+     5
+    ]
+   ],
+   "steps": "Bò thái mỏng ướp dầu hào. Xào đậu que chín tới, cho bò vào đảo nhanh lửa lớn."
+  },
+  {
+   "id": "ca_basa_kho",
+   "name": "Cá basa kho tộ",
+   "grp": "man",
+   "sub": "kho",
+   "src": "ca",
+   "items": [
+    [
+     "ca_basa",
+     130
+    ],
+    [
+     "nuoc_mam",
+     12
+    ],
+    [
+     "duong",
+     6
+    ],
+    [
+     "hanh_la",
+     5
+    ],
+    [
+     "tieu",
+     1
+    ]
+   ],
+   "steps": "Ướp cá với nước mắm, đường, tiêu 20 phút. Kho nhỏ lửa đến khi nước sánh lại."
+  },
+  {
+   "id": "ca_nuc_kho_ca",
+   "name": "Cá nục kho cà chua",
+   "grp": "man",
+   "sub": "kho",
+   "src": "ca",
+   "items": [
+    [
+     "ca_nuc",
+     130
+    ],
+    [
+     "ca_chua",
+     60
+    ],
+    [
+     "nuoc_mam",
+     10
+    ],
+    [
+     "dau_an",
+     5
+    ]
+   ],
+   "steps": "Xào cà chua cho ra màu, xếp cá vào, nêm nước mắm, kho lửa nhỏ 25 phút."
+  },
+  {
+   "id": "ca_ro_phi_chien",
+   "name": "Cá rô phi chiên giòn",
+   "grp": "man",
+   "sub": "chien",
+   "src": "ca",
+   "items": [
+    [
+     "ca_ro_phi",
+     160
+    ],
+    [
+     "dau_an",
+     15
+    ],
+    [
+     "muoi",
+     1
+    ]
+   ],
+   "steps": "Làm sạch cá, khứa vài đường, thấm khô, chiên ngập dầu đến khi vàng giòn hai mặt."
+  },
+  {
+   "id": "tom_rim",
+   "name": "Tôm rim mặn ngọt",
+   "grp": "man",
+   "sub": "rim",
+   "src": "haisan",
+   "items": [
+    [
+     "tom_the",
+     100
+    ],
+    [
+     "nuoc_mam",
+     10
+    ],
+    [
+     "duong",
+     6
+    ],
+    [
+     "toi",
+     5
+    ],
+    [
+     "dau_an",
+     5
+    ]
+   ],
+   "steps": "Phi tỏi, cho tôm vào đảo đỏ, nêm nước mắm, đường, rim đến khi sệt."
+  },
+  {
+   "id": "muc_xao_ca",
+   "name": "Mực xào cà chua",
+   "grp": "man",
+   "sub": "xao",
+   "src": "haisan",
+   "items": [
+    [
+     "muc",
+     100
+    ],
+    [
+     "ca_chua",
+     60
+    ],
+    [
+     "toi",
+     5
+    ],
+    [
+     "dau_an",
+     8
+    ]
+   ],
+   "steps": "Mực khứa vảy rồng, chần nhanh. Xào cà chua với tỏi, cho mực vào đảo 2 phút."
+  },
+  {
+   "id": "trung_chien",
+   "name": "Trứng chiên hành",
+   "grp": "man",
+   "sub": "chien",
+   "src": "trung",
+   "items": [
+    [
+     "trung_ga",
+     2
+    ],
+    [
+     "hanh_la",
+     10
+    ],
+    [
+     "dau_an",
+     8
+    ],
+    [
+     "nuoc_mam",
+     5
+    ]
+   ],
+   "steps": "Đánh trứng với hành lá, nêm chút nước mắm, chiên vàng hai mặt."
+  },
+  {
+   "id": "trung_hap_thit",
+   "name": "Trứng hấp thịt băm",
+   "grp": "man",
+   "sub": "hap",
+   "src": "trung",
+   "items": [
+    [
+     "trung_ga",
+     2
+    ],
+    [
+     "thit_xay",
+     50
+    ],
+    [
+     "nuoc_mam",
+     5
+    ],
+    [
+     "hanh_la",
+     5
+    ]
+   ],
+   "steps": "Trộn trứng với thịt băm, hành, nước mắm. Hấp cách thủy 20 phút."
+  },
+  {
+   "id": "trung_cuon_rau",
+   "name": "Trứng cuộn rau củ",
+   "grp": "man",
+   "sub": "chien",
+   "src": "trung",
+   "items": [
+    [
+     "trung_ga",
+     2
+    ],
+    [
+     "ca_rot",
+     30
+    ],
+    [
+     "hanh_la",
+     10
+    ],
+    [
+     "dau_an",
+     6
+    ],
+    [
+     "muoi",
+     1
+    ]
+   ],
+   "steps": "Đánh trứng với cà rốt bào, hành lá. Tráng lớp mỏng, cuộn dần trong chảo."
+  },
+  {
+   "id": "dau_hu_sot_ca",
+   "name": "Đậu hũ sốt cà chua",
+   "grp": "man",
+   "sub": "sot",
+   "src": "dau",
+   "items": [
+    [
+     "dau_hu",
+     1
+    ],
+    [
+     "ca_chua",
+     80
+    ],
+    [
+     "hanh_la",
+     5
+    ],
+    [
+     "dau_an",
+     8
+    ],
+    [
+     "nuoc_tuong",
+     5
+    ]
+   ],
+   "steps": "Chiên đậu vàng mặt. Xào cà chua nhừ, nêm nước tương, cho đậu vào rim 5 phút."
+  },
+  {
+   "id": "dau_hu_nhoi_thit",
+   "name": "Đậu hũ nhồi thịt sốt cà",
+   "grp": "man",
+   "sub": "sot",
+   "src": "dau",
+   "items": [
+    [
+     "dau_hu",
+     1
+    ],
+    [
+     "thit_xay",
+     50
+    ],
+    [
+     "ca_chua",
+     60
+    ],
+    [
+     "nuoc_mam",
+     8
+    ],
+    [
+     "dau_an",
+     8
+    ]
+   ],
+   "steps": "Khoét giữa miếng đậu, nhồi thịt đã ướp. Chiên sơ rồi sốt cùng cà chua 10 phút."
+  },
+  {
+   "id": "dau_hu_chien_sa",
+   "name": "Đậu hũ chiên sả",
+   "grp": "man",
+   "sub": "chien",
+   "src": "dau",
+   "items": [
+    [
+     "dau_hu",
+     1
+    ],
+    [
+     "sa",
+     15
+    ],
+    [
+     "dau_an",
+     12
+    ],
+    [
+     "nuoc_tuong",
+     8
+    ]
+   ],
+   "steps": "Đậu cắt miếng, chiên vàng. Phi sả băm, cho đậu vào đảo cùng nước tương."
+  },
+  {
+   "id": "dau_hu_kho_nam",
+   "name": "Đậu hũ kho nấm rơm",
+   "grp": "man",
+   "sub": "kho",
+   "src": "dau",
+   "items": [
+    [
+     "dau_hu",
+     1
+    ],
+    [
+     "nam_rom",
+     70
+    ],
+    [
+     "nuoc_tuong",
+     10
+    ],
+    [
+     "duong",
+     4
+    ],
+    [
+     "dau_an",
+     5
+    ]
+   ],
+   "steps": "Chiên đậu, xào nấm, nêm nước tương, đường, kho chung lửa nhỏ 10 phút."
+  },
+  {
+   "id": "rau_muong_xao_toi",
+   "name": "Rau muống xào tỏi",
+   "grp": "rau",
+   "sub": "xao",
+   "src": "-",
+   "items": [
+    [
+     "rau_muong",
+     200
+    ],
+    [
+     "toi",
+     5
+    ],
+    [
+     "dau_an",
+     8
+    ],
+    [
+     "muoi",
+     1
+    ]
+   ],
+   "steps": "Phi tỏi, cho rau vào xào lửa lớn 2–3 phút, nêm muối."
+  },
+  {
+   "id": "rau_muong_luoc",
+   "name": "Rau muống luộc chấm mắm",
+   "grp": "rau",
+   "sub": "luoc",
+   "src": "-",
+   "items": [
+    [
+     "rau_muong",
+     200
+    ],
+    [
+     "nuoc_mam",
+     5
+    ]
+   ],
+   "steps": "Luộc rau trong nước sôi có chút muối 2 phút, vớt ra. Nước luộc vắt chanh làm canh."
+  },
+  {
+   "id": "cai_ngot_xao",
+   "name": "Cải ngọt xào tỏi",
+   "grp": "rau",
+   "sub": "xao",
+   "src": "-",
+   "items": [
+    [
+     "cai_ngot",
+     180
+    ],
+    [
+     "toi",
+     5
+    ],
+    [
+     "dau_an",
+     8
+    ],
+    [
+     "muoi",
+     1
+    ]
+   ],
+   "steps": "Phi tỏi, xào cải lửa lớn đến khi vừa chín, nêm muối."
+  },
+  {
+   "id": "bap_cai_luoc",
+   "name": "Bắp cải luộc",
+   "grp": "rau",
+   "sub": "luoc",
+   "src": "-",
+   "items": [
+    [
+     "bap_cai",
+     200
+    ],
+    [
+     "nuoc_mam",
+     5
+    ]
+   ],
+   "steps": "Cắt miếng, luộc 4–5 phút, chấm nước mắm."
+  },
+  {
+   "id": "canh_bi_do_thit",
+   "name": "Canh bí đỏ thịt băm",
+   "grp": "rau",
+   "sub": "canh",
+   "src": "heo",
+   "items": [
+    [
+     "bi_do",
+     180
+    ],
+    [
+     "thit_xay",
+     30
+    ],
+    [
+     "hanh_la",
+     5
+    ],
+    [
+     "nuoc_mam",
+     5
+    ]
+   ],
+   "steps": "Xào sơ thịt, thêm nước đun sôi, cho bí vào nấu mềm, nêm nước mắm, rắc hành."
+  },
+  {
+   "id": "canh_bi_xanh_thit",
+   "name": "Canh bí xanh thịt băm",
+   "grp": "rau",
+   "sub": "canh",
+   "src": "heo",
+   "items": [
+    [
+     "bi_xanh",
+     200
+    ],
+    [
+     "thit_xay",
+     30
+    ],
+    [
+     "hanh_la",
+     5
+    ],
+    [
+     "nuoc_mam",
+     5
+    ]
+   ],
+   "steps": "Nấu nước với thịt băm, cho bí xanh vào nấu chín trong, nêm vừa ăn."
+  },
+  {
+   "id": "canh_rau_ngot",
+   "name": "Canh rau ngót thịt băm",
+   "grp": "rau",
+   "sub": "canh",
+   "src": "heo",
+   "items": [
+    [
+     "rau_ngot",
+     120
+    ],
+    [
+     "thit_xay",
+     30
+    ],
+    [
+     "nuoc_mam",
+     5
+    ]
+   ],
+   "steps": "Vò nhẹ rau ngót. Nấu sôi nước với thịt, cho rau vào, sôi lại là tắt bếp."
+  },
+  {
+   "id": "canh_muop_nam",
+   "name": "Canh mướp nấu nấm",
+   "grp": "rau",
+   "sub": "canh",
+   "src": "-",
+   "items": [
+    [
+     "muop",
+     180
+    ],
+    [
+     "nam_rom",
+     30
+    ],
+    [
+     "hanh_la",
+     5
+    ],
+    [
+     "muoi",
+     1
+    ]
+   ],
+   "steps": "Nấu sôi nước với nấm, cho mướp vào nấu 3 phút, nêm muối, rắc hành."
+  },
+  {
+   "id": "canh_cai_thao_dau_hu",
+   "name": "Canh cải thảo đậu hũ",
+   "grp": "rau",
+   "sub": "canh",
+   "src": "-",
+   "items": [
+    [
+     "cai_thao",
+     150
+    ],
+    [
+     "dau_hu",
+     0.5
+    ],
+    [
+     "hanh_la",
+     5
+    ],
+    [
+     "muoi",
+     1
+    ]
+   ],
+   "steps": "Nấu sôi nước, cho đậu cắt khối và cải thảo vào nấu 5 phút, nêm muối."
+  },
+  {
+   "id": "canh_ca_chua_trung",
+   "name": "Canh cà chua trứng",
+   "grp": "rau",
+   "sub": "canh",
+   "src": "trung",
+   "items": [
+    [
+     "ca_chua",
+     100
+    ],
+    [
+     "trung_ga",
+     1
+    ],
+    [
+     "hanh_la",
+     5
+    ],
+    [
+     "nuoc_mam",
+     5
+    ]
+   ],
+   "steps": "Xào cà chua, thêm nước đun sôi, đánh tan trứng rồi đổ từ từ vào nồi."
+  },
+  {
+   "id": "su_su_xao_ca_rot",
+   "name": "Su su xào cà rốt",
+   "grp": "rau",
+   "sub": "xao",
+   "src": "-",
+   "items": [
+    [
+     "su_su",
+     150
+    ],
+    [
+     "ca_rot",
+     50
+    ],
+    [
+     "dau_an",
+     6
+    ],
+    [
+     "toi",
+     3
+    ]
+   ],
+   "steps": "Thái sợi su su, cà rốt. Phi tỏi, xào lửa lớn 4–5 phút."
+  },
+  {
+   "id": "gia_xao_dau_hu",
+   "name": "Giá xào đậu hũ",
+   "grp": "rau",
+   "sub": "xao",
+   "src": "-",
+   "items": [
+    [
+     "gia_do",
+     150
+    ],
+    [
+     "dau_hu",
+     0.5
+    ],
+    [
+     "hanh_la",
+     5
+    ],
+    [
+     "dau_an",
+     6
+    ],
+    [
+     "nuoc_tuong",
+     5
+    ]
+   ],
+   "steps": "Chiên đậu cắt sợi, cho giá vào xào nhanh, nêm nước tương."
+  },
+  {
+   "id": "bong_cai_luoc",
+   "name": "Bông cải xanh luộc",
+   "grp": "rau",
+   "sub": "luoc",
+   "src": "-",
+   "items": [
+    [
+     "bong_cai",
+     150
+    ],
+    [
+     "muoi",
+     1
+    ]
+   ],
+   "steps": "Cắt nhánh nhỏ, luộc 3 phút trong nước sôi có muối."
+  },
+  {
+   "id": "dua_leo_ca_chua",
+   "name": "Dưa leo cà chua trộn",
+   "grp": "rau",
+   "sub": "tron",
+   "src": "-",
+   "items": [
+    [
+     "dua_leo",
+     120
+    ],
+    [
+     "ca_chua",
+     80
+    ],
+    [
+     "duong",
+     3
+    ],
+    [
+     "muoi",
+     1
+    ]
+   ],
+   "steps": "Thái lát, trộn với chút đường, muối ngay trước khi ăn."
+  },
+  {
+   "id": "dau_que_xao",
+   "name": "Đậu que xào tỏi",
+   "grp": "rau",
+   "sub": "xao",
+   "src": "-",
+   "items": [
+    [
+     "dau_que",
+     150
+    ],
+    [
+     "toi",
+     5
+    ],
+    [
+     "dau_an",
+     8
+    ],
+    [
+     "muoi",
+     1
+    ]
+   ],
+   "steps": "Cắt khúc, chần sơ, xào với tỏi phi lửa lớn."
+  },
+  {
+   "id": "canh_khoai_ca_rot",
+   "name": "Canh khoai tây cà rốt",
+   "grp": "rau",
+   "sub": "canh",
+   "src": "-",
+   "items": [
+    [
+     "khoai_tay",
+     100
+    ],
+    [
+     "ca_rot",
+     60
+    ],
+    [
+     "hanh_la",
+     5
+    ],
+    [
+     "muoi",
+     1
+    ]
+   ],
+   "steps": "Cắt khối, nấu đến khi khoai mềm, nêm muối, rắc hành."
+  },
+  {
+   "id": "banh_mi_op_la",
+   "name": "Bánh mì ốp la",
+   "grp": "sang",
+   "sub": "mot_mon",
+   "src": "trung",
+   "items": [
+    [
+     "banh_mi",
+     1
+    ],
+    [
+     "trung_ga",
+     2
+    ],
+    [
+     "dau_an",
+     5
+    ],
+    [
+     "dua_leo",
+     30
+    ],
+    [
+     "nuoc_tuong",
+     3
+    ]
+   ],
+   "steps": "Ốp la 2 trứng, ăn kèm bánh mì, dưa leo và chút nước tương."
+  },
+  {
+   "id": "xoi_dau_phong",
+   "name": "Xôi đậu phộng muối mè",
+   "grp": "sang",
+   "sub": "mot_mon",
+   "src": "dau",
+   "items": [
+    [
+     "nep",
+     100
+    ],
+    [
+     "dau_phong",
+     20
+    ],
+    [
+     "me",
+     5
+    ],
+    [
+     "muoi",
+     1
+    ]
+   ],
+   "steps": "Ngâm nếp và đậu phộng qua đêm, đồ xôi 30 phút, rắc muối mè."
+  },
+  {
+   "id": "chao_thit_bam",
+   "name": "Cháo thịt băm",
+   "grp": "sang",
+   "sub": "mot_mon",
+   "src": "heo",
+   "items": [
+    [
+     "gao",
+     50
+    ],
+    [
+     "thit_xay",
+     50
+    ],
+    [
+     "hanh_la",
+     5
+    ],
+    [
+     "nuoc_mam",
+     5
+    ],
+    [
+     "tieu",
+     1
+    ]
+   ],
+   "steps": "Nấu gạo nhừ, cho thịt băm vào khuấy tan, nêm nước mắm, hành, tiêu."
+  },
+  {
+   "id": "yen_mach_sua_chuoi",
+   "name": "Yến mạch sữa chuối",
+   "grp": "sang",
+   "sub": "mot_mon",
+   "src": "sua",
+   "items": [
+    [
+     "yen_mach",
+     50
+    ],
+    [
+     "sua_tuoi",
+     200
+    ],
+    [
+     "chuoi",
+     1
+    ]
+   ],
+   "steps": "Nấu yến mạch với sữa 3–4 phút, thêm chuối cắt lát."
+  },
+  {
+   "id": "bun_thit_xao",
+   "name": "Bún thịt xào",
+   "grp": "sang",
+   "sub": "mot_mon",
+   "src": "heo",
+   "items": [
+    [
+     "bun",
+     200
+    ],
+    [
+     "thit_nac_vai",
+     70
+    ],
+    [
+     "gia_do",
+     40
+    ],
+    [
+     "dua_leo",
+     30
+    ],
+    [
+     "nuoc_mam",
+     10
+    ],
+    [
+     "dau_an",
+     5
+    ]
+   ],
+   "steps": "Xào thịt thái mỏng, xếp lên bún cùng giá, dưa leo, chan nước mắm pha."
+  },
+  {
+   "id": "khoai_lang_sua",
+   "name": "Khoai lang luộc và sữa tươi",
+   "grp": "sang",
+   "sub": "mot_mon",
+   "src": "sua",
+   "items": [
+    [
+     "khoai_lang",
+     200
+    ],
+    [
+     "sua_tuoi",
+     200
+    ]
+   ],
+   "steps": "Luộc hoặc hấp khoai lang, dùng kèm 1 ly sữa tươi không đường."
+  },
+  {
+   "id": "mi_xao_trung",
+   "name": "Mì trứng xào cải",
+   "grp": "sang",
+   "sub": "mot_mon",
+   "src": "trung",
+   "items": [
+    [
+     "mi_trung",
+     80
+    ],
+    [
+     "trung_ga",
+     1
+    ],
+    [
+     "cai_ngot",
+     80
+    ],
+    [
+     "dau_an",
+     8
+    ],
+    [
+     "nuoc_tuong",
+     5
+    ]
+   ],
+   "steps": "Trụng mì, xào cùng cải ngọt và trứng, nêm nước tương."
+  },
+  {
+   "id": "com_chien_trung",
+   "name": "Cơm chiên trứng",
+   "grp": "sang",
+   "sub": "mot_mon",
+   "src": "trung",
+   "items": [
+    [
+     "gao",
+     80
+    ],
+    [
+     "trung_ga",
+     1
+    ],
+    [
+     "ca_rot",
+     30
+    ],
+    [
+     "dau_que",
+     30
+    ],
+    [
+     "dau_an",
+     10
+    ],
+    [
+     "nuoc_tuong",
+     5
+    ]
+   ],
+   "steps": "Dùng cơm nguội, xào cùng trứng, cà rốt, đậu que thái hạt lựu."
+  },
+  {
+   "id": "banh_mi_dau_hu",
+   "name": "Bánh mì đậu hũ sốt cà",
+   "grp": "sang",
+   "sub": "mot_mon",
+   "src": "dau",
+   "items": [
+    [
+     "banh_mi",
+     1
+    ],
+    [
+     "dau_hu",
+     0.7
+    ],
+    [
+     "ca_chua",
+     50
+    ],
+    [
+     "dau_an",
+     5
+    ],
+    [
+     "nuoc_tuong",
+     5
+    ]
+   ],
+   "steps": "Đậu hũ chiên sốt cà chua, kẹp vào bánh mì."
+  },
+  {
+   "id": "pho_ga",
+   "name": "Phở gà",
+   "grp": "sang",
+   "sub": "mot_mon",
+   "src": "ga",
+   "items": [
+    [
+     "banh_pho",
+     200
+    ],
+    [
+     "uc_ga",
+     70
+    ],
+    [
+     "hanh_la",
+     10
+    ],
+    [
+     "gung",
+     3
+    ],
+    [
+     "nuoc_mam",
+     10
+    ]
+   ],
+   "steps": "Luộc gà với gừng lấy nước dùng, xé gà, chan nước dùng lên bánh phở, rắc hành."
+  },
+  {
+   "id": "chao_dau_xanh",
+   "name": "Cháo đậu xanh",
+   "grp": "sang",
+   "sub": "mot_mon",
+   "src": "dau",
+   "items": [
+    [
+     "gao",
+     40
+    ],
+    [
+     "dau_xanh",
+     30
+    ],
+    [
+     "duong",
+     10
+    ]
+   ],
+   "steps": "Nấu gạo và đậu xanh đến khi nhừ, thêm chút đường."
+  },
+  {
+   "id": "an_chuoi",
+   "name": "Chuối",
+   "grp": "nhe",
+   "sub": "trai_cay",
+   "src": "-",
+   "items": [
+    [
+     "chuoi",
+     1
+    ]
+   ],
+   "steps": "Ăn trực tiếp."
+  },
+  {
+   "id": "an_sua_chua",
+   "name": "Sữa chua",
+   "grp": "nhe",
+   "sub": "sua",
+   "src": "-",
+   "items": [
+    [
+     "sua_chua",
+     1
+    ]
+   ],
+   "steps": "Dùng lạnh."
+  },
+  {
+   "id": "an_sua_tuoi",
+   "name": "Sữa tươi không đường",
+   "grp": "nhe",
+   "sub": "sua",
+   "src": "-",
+   "items": [
+    [
+     "sua_tuoi",
+     180
+    ]
+   ],
+   "steps": "Một hộp 180 ml."
+  },
+  {
+   "id": "an_dau_phong",
+   "name": "Đậu phộng rang",
+   "grp": "nhe",
+   "sub": "hat",
+   "src": "-",
+   "items": [
+    [
+     "dau_phong",
+     25
+    ]
+   ],
+   "steps": "Rang đậu phộng trên chảo khô đến khi thơm."
+  },
+  {
+   "id": "an_cam",
+   "name": "Cam",
+   "grp": "nhe",
+   "sub": "trai_cay",
+   "src": "-",
+   "items": [
+    [
+     "cam",
+     1
+    ]
+   ],
+   "steps": "Ăn múi hoặc vắt nước, không thêm đường."
+  },
+  {
+   "id": "an_hat_dieu",
+   "name": "Hạt điều rang",
+   "grp": "nhe",
+   "sub": "hat",
+   "src": "-",
+   "items": [
+    [
+     "hat_dieu",
+     20
+    ]
+   ],
+   "steps": "Một nắm nhỏ khoảng 20 g."
+  },
+  {
+   "id": "an_du_du",
+   "name": "Đu đủ chín",
+   "grp": "nhe",
+   "sub": "trai_cay",
+   "src": "-",
+   "items": [
+    [
+     "du_du",
+     200
+    ]
+   ],
+   "steps": "Gọt vỏ, bỏ hạt, cắt miếng."
+  },
+  {
+   "id": "an_sua_dau_nanh",
+   "name": "Sữa đậu nành",
+   "grp": "nhe",
+   "sub": "sua",
+   "src": "-",
+   "items": [
+    [
+     "sua_dau_nanh",
+     1
+    ]
+   ],
+   "steps": "Một hộp 200 ml."
+  },
+  {
+   "id": "an_khoai_lang",
+   "name": "Khoai lang luộc (nhỏ)",
+   "grp": "nhe",
+   "sub": "cu",
+   "src": "-",
+   "items": [
+    [
+     "khoai_lang",
+     150
+    ]
+   ],
+   "steps": "Luộc hoặc hấp, ăn ấm."
+  },
+  {
+   "id": "an_dua_hau",
+   "name": "Dưa hấu",
+   "grp": "nhe",
+   "sub": "trai_cay",
+   "src": "-",
+   "items": [
+    [
+     "dua_hau",
+     250
+    ]
+   ],
+   "steps": "Cắt miếng, ăn lạnh."
+  }
+ ],
+ "groups": {
+  "tb": "Tinh bột",
+  "man": "Món mặn",
+  "rau": "Rau / canh",
+  "sang": "Bữa sáng",
+  "nhe": "Ăn nhẹ"
+ },
+ "activity": [
+  {
+   "id": "it",
+   "f": 1.2,
+   "label": "Ít vận động (ngồi nhiều)"
+  },
+  {
+   "id": "nhe",
+   "f": 1.375,
+   "label": "Vận động nhẹ (1–3 buổi/tuần)"
+  },
+  {
+   "id": "vua",
+   "f": 1.55,
+   "label": "Vận động vừa (3–5 buổi/tuần)"
+  },
+  {
+   "id": "nhieu",
+   "f": 1.725,
+   "label": "Vận động nhiều (6–7 buổi/tuần)"
+  }
+ ],
+ "news": [
+  {
+   "id": "n1",
+   "short": "thịt heo",
+   "daysAgo": 1,
+   "tag": "Giá cả",
+   "title": "Giá thịt heo tăng nhẹ cuối tuần",
+   "body": "Nguồn cung giảm trước cao điểm cuối năm, giá thịt heo bán lẻ tăng khoảng 6%. Có thể chuyển bớt sang gà, cá, đậu hũ.",
+   "ids": [
+    "thit_ba_roi",
+    "thit_nac_vai",
+    "thit_xay",
+    "suon_non"
+   ],
+   "pct": 6
+  },
+  {
+   "id": "n2",
+   "short": "bí đỏ, su su",
+   "daysAgo": 2,
+   "tag": "Mùa vụ",
+   "title": "Bí đỏ, su su vào vụ, giá giảm",
+   "body": "Rau củ vùng cao vào vụ thu hoạch, giá bí đỏ và su su giảm khoảng 15%. Hợp lúc cho canh bí, su su xào.",
+   "ids": [
+    "bi_do",
+    "su_su"
+   ],
+   "pct": -15
+  },
+  {
+   "id": "n3",
+   "short": "cá nục",
+   "daysAgo": 2,
+   "tag": "Mùa vụ",
+   "title": "Cá nục giá tốt",
+   "body": "Sản lượng cá nục về cảng tăng, giá giảm khoảng 10% so với tuần trước.",
+   "ids": [
+    "ca_nuc"
+   ],
+   "pct": -10
+  },
+  {
+   "id": "n4",
+   "short": "rau ăn lá",
+   "daysAgo": 3,
+   "tag": "Thời tiết",
+   "title": "Rau ăn lá tăng giá sau mưa lớn",
+   "body": "Mưa kéo dài làm dập lá, rau muống, cải ngọt, rau ngót, cải thảo tăng khoảng 12%.",
+   "ids": [
+    "rau_muong",
+    "cai_ngot",
+    "rau_ngot",
+    "cai_thao"
+   ],
+   "pct": 12
+  },
+  {
+   "id": "n5",
+   "short": "trứng gà",
+   "daysAgo": 4,
+   "tag": "Giá cả",
+   "title": "Giá trứng gà đi ngang",
+   "body": "Nguồn cung ổn định, giá trứng không đổi so với tuần trước.",
+   "ids": [
+    "trung_ga"
+   ],
+   "pct": 0
+  },
+  {
+   "id": "n6",
+   "short": "",
+   "daysAgo": 5,
+   "tag": "An toàn",
+   "title": "Lưu ý an toàn thực phẩm mùa mưa",
+   "body": "Ưu tiên thịt có dấu kiểm dịch, cá còn tươi. Rửa rau dưới vòi nước chảy, không để thực phẩm sống chung ngăn với đồ chín.",
+   "ids": [],
+   "pct": null
+  }
+ ],
+ "posts": [
+  {
+   "who": "Chị Lan",
+   "dist": 120,
+   "mins": 12,
+   "type": "pass",
+   "text": "Nhà mình dư 6 quả trứng gà mua hôm qua, pass lại 15k cho bạn nào cần nha."
+  },
+  {
+   "who": "Minh (sinh viên)",
+   "dist": 260,
+   "mins": 35,
+   "type": "tang",
+   "text": "Quê gửi lên 3 trái bí đỏ, mình ăn không hết. Tặng 2 trái, ghé lấy trước 8 giờ tối."
+  },
+  {
+   "who": "Cô Hà",
+   "dist": 410,
+   "mins": 64,
+   "type": "gom",
+   "text": "Gom đơn mua gạo bao 10 kg chia 2–3 nhà cho rẻ hơn mua lẻ, ai tham gia không?"
+  },
+  {
+   "who": "Tuấn",
+   "dist": 330,
+   "mins": 95,
+   "type": "hoi",
+   "text": "Có ai biết cách giữ rau muống tươi được 4–5 ngày không?"
+  },
+  {
+   "who": "Bếp nhà Vy",
+   "dist": 180,
+   "mins": 140,
+   "type": "tang",
+   "text": "Còn nửa hũ dưa cải tự muối, tặng ai thích ăn chua."
+  }
+ ]
+}

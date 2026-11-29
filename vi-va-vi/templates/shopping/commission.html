@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load vv %}
+{% block title %}Hoa hồng ước tính · {{ BRAND }}{% endblock %}
+{% block content %}
+<div class="stack page-mid">
+  <div class="view-head"><div><h1>Hoa hồng ước tính từ đặt mua nhanh</h1><p>Chỉ dành cho đội vận hành. Tỉ lệ hoa hồng là giả định, đặt cho từng nhà bán trong trang quản trị. Hoa hồng chỉ chắc chắn khi đối tác xác nhận đơn.</p></div></div>
+  <div class="kpis"><div class="kpi"><b>{{ tot_est|vnd }}</b><span>ước tính tất cả giỏ đã tạo</span></div><div class="kpi"><b>{{ tot_conf|vnd }}</b><span>từ đơn đối tác đã xác nhận</span></div></div>
+  <div class="panel"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Nhà bán</th><th class="r">Giỏ</th><th class="r">Đã xác nhận</th><th class="r">Giá trị hàng</th><th class="r">Hoa hồng ước tính</th><th class="r">Đã xác nhận</th></tr></thead><tbody>
+    {% for r in rows %}<tr><td>{{ r.name }}</td><td class="r">{{ r.created }}</td><td class="r">{{ r.confirmed }}</td><td class="r">{{ r.gmv|vnd }}</td><td class="r">{{ r.est|vnd }}</td><td class="r">{{ r.est_confirmed|vnd }}</td></tr>
+    {% empty %}<tr><td colspan="6" class="muted">Chưa có giỏ nào.</td></tr>{% endfor %}
+  </tbody></table></div></div>
+  <p class="note">Ví dụ theo tài liệu: một chuyến đi chợ khoảng 300.000đ với hoa hồng 3% đến 8% cho 9.000đ đến 24.000đ.</p>
+</div>
+{% endblock %}

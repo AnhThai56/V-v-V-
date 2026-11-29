@@ -1,0 +1,6 @@
+-r requirements.txt
+# Máy chủ ứng dụng: gunicorn cho Linux và Docker, waitress cho Windows.
+gunicorn>=22.0; sys_platform != "win32"
+waitress>=3.0
+# Chỉ cần khi dùng PostgreSQL (DATABASE_URL=postgres://...); SQLite không cần.
+psycopg[binary]>=3.2

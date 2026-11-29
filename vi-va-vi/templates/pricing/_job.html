@@ -1,0 +1,31 @@
+{% load vv %}
+<div class="job panel" id="pjob-{{ job.pk }}" {% if job.status == 'queued' or job.status == 'running' %}data-poll="{% url 'pricing:job' job.pk %}" data-poll-ms="1500"{% endif %}>
+  <div class="panel-h"><h3>Làm mới giá · {{ job.params.pairs|length }} mục</h3>
+    {% if job.mode == 'live' %}<span class="badge-live">AI thật</span>{% else %}<span class="badge-mock">Giá mẫu, không phải giá web</span>{% endif %}</div>
+  <div class="panel-b stack">
+  {% if job.status == 'queued' or job.status == 'running' %}
+    <p><span class="spinner"></span>Đang tìm và đọc trang web... {{ prog.0 }}/{{ prog.1 }}</p>
+    <div class="meter-b"><i style="width: {{ pct }}%"></i></div>
+  {% elif job.status == 'error' %}
+    <div class="flash error">{{ job.error }}</div>
+  {% else %}
+    <div class="kpis">
+      <div class="kpi"><b>{{ n_ok }}</b><span>giá có nguồn, hợp lệ</span></div>
+      <div class="kpi"><b>{{ n_review }}</b><span>cần xác nhận</span></div>
+      <div class="kpi"><b>{{ job.result.errors|length }}</b><span>mục không lấy được</span></div>
+      <div class="kpi"><b>{{ job.search_calls }}+{{ job.fetch_calls }}</b><span>lần tìm + đọc trang{% if job.engines %} ({{ job.engines }}){% endif %}</span></div>
+      {% if job.mode == 'live' %}<div class="kpi"><b>≤ {{ job.cost_usd|floatformat:4 }}</b><span>USD ước tính (giá niêm yết)</span></div>{% endif %}
+    </div>
+    {% if job.params.applied %}<p class="note"><span class="pill">Đã ghi {{ job.params.applied_count }} báo giá</span> {% if job.params.applied_direct %}Giá hợp lệ đang được dùng; giá cần xác nhận nằm ở <a href="{% url 'pricing:queue' %}">Chờ duyệt</a>.{% else %}Tất cả đang chờ duyệt ở <a href="{% url 'pricing:queue' %}">Chờ duyệt</a>.{% endif %}</p>
+    {% elif mode == 'none' %}<p class="note">Chế độ chỉ xem: chưa ghi giá nào.</p>{% endif %}
+    {% if job.result.quotes %}
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Nguyên liệu</th><th>Nơi bán</th><th class="r">Giá mới</th><th class="r">Giá cũ</th><th>Nguồn</th><th></th></tr></thead><tbody>
+      {% for q in job.result.quotes|slice:":60" %}<tr><td>{{ q.name }}</td><td>{{ q.supplier }}</td><td class="r"><b>{{ q.price|vnd }}</b></td><td class="r">{% if q.old %}{{ q.old|vnd }}{% endif %}</td>
+        <td class="small">{% if q.url %}<a href="{{ q.url }}" target="_blank" rel="noopener noreferrer">{{ q.title|default:q.url|truncatechars:42 }}</a>{% endif %}{% if q.via %}<br><span class="faint">{{ q.via }}</span>{% endif %}</td>
+        <td>{% if q.mock %}<span class="pill gray">mẫu</span>{% elif q.status == 'ok' %}<span class="pill">hợp lệ</span>{% else %}<span class="pill warn" title="{{ q.note }}">cần xác nhận</span>{% endif %}</td></tr>{% endfor %}
+    </tbody></table></div>
+    {% endif %}
+    {% if job.result.errors %}<details class="fold"><summary>{{ job.result.errors|length }} mục không lấy được</summary><div class="fold-b"><ul class="small">{% for e in job.result.errors %}<li>{{ e }}</li>{% endfor %}</ul></div></details>{% endif %}
+  {% endif %}
+  </div>
+</div>

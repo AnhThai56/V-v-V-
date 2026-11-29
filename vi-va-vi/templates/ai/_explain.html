@@ -1,0 +1,7 @@
+<div class="dlg-in">
+  <div class="dlg-h"><h2 id="dlg-title">Vì sao chọn thực đơn này?</h2><button type="button" class="icon-btn" data-close aria-label="Đóng"><svg class="i"><use href="#i-x"/></svg></button></div>
+  {% if lines %}
+  <ul class="explain">{% for l in lines %}<li>{{ l }}</li>{% endfor %}</ul>
+  <p class="note mt">{% if used_ai %}<span class="badge-live">AI diễn đạt lại</span> Mọi con số lấy từ kết quả tính của hệ thống; câu có số lạ bị loại tự động.{% else %}<span class="badge-mock">Sinh từ luật</span> {% if live %}Hết lượt AI hôm nay nên dùng bản gốc.{% else %}Chưa có khóa AI nên không diễn đạt lại.{% endif %} Con số lấy từ kết quả tính của hệ thống.{% endif %}</p>
+  {% else %}<p class="muted">Thực đơn này chưa có số liệu để giải thích.</p>{% endif %}
+</div>

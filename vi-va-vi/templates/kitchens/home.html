@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load vv %}
+{% block title %}Bếp ăn doanh nghiệp · {{ BRAND }}{% endblock %}
+{% block content %}
+<div class="stack page-mid">
+  <div class="view-head"><div><h1>Bếp ăn doanh nghiệp</h1>
+    <p>Thực đơn cho 50 đến 500 suất mỗi bữa: căng-tin trường học, ký túc xá, bếp ăn khu công nghiệp, tiệm cơm healthy. Dùng thuật toán như hộ gia đình, tính lượng nguyên liệu cần nhập và giữ ngân sách mỗi suất.</p></div></div>
+
+  {% if kitchens %}
+  <div class="panel"><div class="panel-h"><h2>Bếp của bạn</h2></div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Bếp</th><th>Loại</th><th class="r">Suất/bữa</th><th class="r">Ngân sách/suất</th><th>Gói</th><th></th></tr></thead><tbody>
+      {% for k in kitchens %}<tr><td><b>{{ k.name }}</b></td><td>{{ k.get_kind_display }}</td><td class="r">{{ k.portions }}</td><td class="r">{{ k.budget_per_portion|vnd }}</td>
+        <td>{% if k.subscribed_until %}đến {{ k.subscribed_until|date:"d/m/Y" }}{% endif %}</td><td class="r"><a class="btn sm" href="{% url 'kitchens:detail' k.pk %}">Mở</a></td></tr>{% endfor %}
+    </tbody></table></div></div>
+  {% endif %}
+
+  <div class="panel"><div class="panel-h"><h2>Tạo bếp mới</h2><span class="note">dùng thử {{ trial_days }} ngày</span></div>
+    <form class="panel-b form-stack" method="post" action="{% url 'kitchens:create' %}">{% csrf_token %}
+      <div class="grid-2">
+        <label class="field"><span>Tên bếp</span><input type="text" name="name" maxlength="120" placeholder="Ví dụ: Căng-tin Trường A"></label>
+        <label class="field"><span>Loại hình</span><select name="kind" id="k-kind">{% for k, v in kinds %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></label>
+      </div>
+      <div class="grid-3">
+        <label class="field"><span>Số suất mỗi bữa (50–500)</span><input type="number" name="portions" min="50" max="500" value="150" id="k-portions"></label>
+        <label class="field"><span>Số bữa mỗi ngày</span><select name="meals_per_day"><option>1</option><option>2</option><option>3</option></select></label>
+        <label class="field"><span>Số ngày mỗi chu kỳ</span><input type="number" name="days" min="1" max="14" value="5"></label>
+      </div>
+      <div class="grid-2">
+        <label class="field"><span>Ngân sách nguyên liệu mỗi suất (đ)</span><input type="number" name="budget_per_portion" min="5000" step="1000" value="25000"></label>
+        <label class="field"><span>Năng lượng mỗi bữa chính (kcal)</span><input type="number" name="kcal_per_portion" min="300" max="1200" step="10" value="700">
+          <span class="hint">Do bếp trưởng hoặc chuyên gia dinh dưỡng đặt. Trường học nên được chuyên gia duyệt.</span></label>
+      </div>
+      <div class="grid-2">
+        <label class="field"><span>Kiểu ăn</span><select name="style"><option value="man">Ăn mặn</option><option value="chay">Chay trứng sữa</option><option value="thuanchay">Thuần chay</option></select></label>
+        <label class="field"><span>Khu vực lấy giá</span><select name="region">{% for r in regions %}<option value="{{ r.id }}">{{ r.name }}</option>{% endfor %}</select></label>
+      </div>
+      <div class="field"><span class="field-label">Loại trừ dị ứng cho cả bếp (món có chất này bị loại, kể cả nguy cơ nhiễm chéo)</span>
+        <div class="checks">{% for a in allergens %}<label class="check"><input type="checkbox" name="allergies" value="{{ a.id }}"><span>{{ a.name }}</span></label>{% endfor %}</div></div>
+      <div><button class="btn primary" type="submit">Tạo bếp</button></div>
+    </form>
+  </div>
+
+  <div class="panel"><div class="panel-b">
+    <h3>Gói theo quy mô (giá giả định)</h3>
+    <table class="tbl mt"><tbody>{% for k, label in tiers %}<tr><td>{{ label }}</td><td class="r">{{ prices|get:k|vnd }} / tháng</td></tr>{% endfor %}</tbody></table>
+    <p class="note mt">Bản demo không trừ tiền thật. Khi có khách thật, bước thanh toán sẽ nối với cổng thanh toán.</p>
+  </div></div>
+</div>
+{% endblock %}

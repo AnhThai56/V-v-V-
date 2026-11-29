@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Đăng ký · {{ BRAND }}{% endblock %}
+{% block content %}
+<div class="page-narrow">
+  <div class="panel">
+    <div class="panel-h"><h1>Tạo tài khoản</h1><span class="pill gray">Gói Miễn phí</span></div>
+    <form class="panel-b form-stack" method="post" novalidate>
+      {% csrf_token %}
+      {% for f in form %}
+        <label class="field"><span>{{ f.label }}</span>{{ f }}
+          {% if f.help_text %}<span class="helptext">{{ f.help_text|safe }}</span>{% endif %}
+          {% if f.errors %}<ul class="errorlist">{% for e in f.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        </label>
+      {% endfor %}
+      <button class="btn primary" type="submit">Tạo tài khoản</button>
+      <p class="note">Đã có tài khoản? <a href="{% url 'accounts:login' %}">Đăng nhập</a></p>
+    </form>
+  </div>
+</div>
+{% endblock %}

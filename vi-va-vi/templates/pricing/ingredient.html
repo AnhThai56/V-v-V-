@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load vv %}
+{% block title %}{{ ing.name }} · Quản lý giá{% endblock %}
+{% block content %}
+<div class="stack">
+  <div class="view-head"><div><h1>{{ ing.name }}</h1><p>{{ ing.cat.label }} · giá tính cho 1 {{ unit }} · giá tham chiếu {{ ing.base_price|vnd }}</p></div>
+    <a class="btn" href="{% url 'pricing:home' %}">Tổng quan giá</a></div>
+  {% include "pricing/_nav.html" with sub="home" stats=stats %}
+
+  <div class="cols-2">
+    <div class="panel"><div class="panel-h"><h2>Giá đang dùng</h2></div>
+      <table class="tbl"><thead><tr><th>Nơi bán</th><th class="r">Giá</th><th>Nguồn</th></tr></thead><tbody>
+        {% for c in current %}<tr><td>{{ c.sup.name }}</td>
+          {% if c.q %}<td class="r"><b>{{ c.q.price|vnd }}</b><br><span class="small faint">{% if c.age == 0 %}hôm nay{% else %}{{ c.age }} ngày trước{% endif %}</span></td>
+            <td class="small">{% if c.q.kind == 'seed' %}<span class="pill gray">mẫu</span>{% elif c.q.kind == 'ai' %}<span class="pill">AI</span>{% else %}<span class="pill">nhập tay</span>{% endif %}
+              {% if c.q.source_url %}<a href="{{ c.q.source_url }}" target="_blank" rel="noopener noreferrer">{{ c.q.source_url|truncatechars:34 }}</a>{% endif %}</td>
+          {% else %}<td class="r faint">–</td><td></td>{% endif %}</tr>{% endfor %}
+      </tbody></table></div>
+    <div class="panel"><div class="panel-h"><h2>Nhập giá tay</h2><span class="note">có nguồn thì nên dán đường dẫn</span></div>
+      <form class="panel-b form-stack" method="post">{% csrf_token %}<input type="hidden" name="act" value="manual">
+        <div class="grid-2">
+          <label class="field"><span>Nơi bán</span><select name="sup">{% for s in sups %}<option value="{{ s.code }}">{{ s.name }}</option>{% endfor %}</select></label>
+          <label class="field"><span>Giá (đ / {{ unit }})</span><input type="text" name="price" inputmode="numeric" required></label>
+        </div>
+        <div class="grid-2">
+          <label class="field"><span>Ngày thấy giá</span><input type="date" name="on" value="{{ today|date:'Y-m-d' }}"></label>
+          <label class="field"><span>Đường dẫn nguồn</span><input type="text" name="url" placeholder="https://..."></label>
+        </div>
+        <label class="field"><span>Ghi chú</span><input type="text" name="note" maxlength="300"></label>
+        <div><button class="btn primary" type="submit">Ghi giá</button></div>
+      </form></div>
+  </div>
+
+  {% if chart %}<div class="panel"><div class="panel-h"><h2>Lịch sử giá</h2><span class="note">giữ giá gần nhất qua các ngày</span></div><div class="panel-b"><div data-vchart="{{ chart|jsattr }}"></div></div></div>{% endif %}
+
+  <div class="panel"><div class="panel-h"><h2>Tất cả báo giá</h2></div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ngày</th><th>Nơi bán</th><th class="r">Giá</th><th>Loại</th><th>Trạng thái</th><th>Nguồn / người duyệt</th><th></th></tr></thead><tbody>
+      {% for q in quotes %}<tr><td>{{ q.observed_on|date:"d/m/Y" }}</td><td>{{ q.supplier.name }}</td><td class="r">{{ q.price|vnd }}</td><td>{{ q.get_kind_display }}</td>
+        <td><span class="pill {% if q.status == 'review' %}warn{% elif q.status == 'rejected' %}bad{% endif %}">{{ q.get_status_display }}</span></td>
+        <td class="small">{% if q.source_url %}<a href="{{ q.source_url }}" target="_blank" rel="noopener noreferrer">{{ q.source_url|truncatechars:36 }}</a><br>{% endif %}<span class="faint">{% if q.reviewed_by %}{{ q.reviewed_by.get_username }} · {{ q.reviewed_at|date:"d/m H:i" }}{% endif %}{% if q.note %} {{ q.note }}{% endif %}</span></td>
+        <td class="r"><form method="post" class="inline">{% csrf_token %}<input type="hidden" name="q" value="{{ q.pk }}">
+          {% if q.status != 'ok' %}<button class="btn sm" name="act" value="approve">Duyệt</button>{% endif %}
+          {% if q.status != 'rejected' %}<button class="btn sm" name="act" value="reject">Từ chối</button>{% endif %}</form></td></tr>
+      {% endfor %}
+    </tbody></table></div>
+  </div>
+</div>
+{% endblock %}

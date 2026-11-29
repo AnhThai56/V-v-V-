@@ -1,0 +1,9 @@
+<div class="panel refuse-box"><div class="panel-b">
+  <h2>Hệ thống không lập thực đơn cho trường hợp này</h2>
+  <p class="muted mt">Để đảm bảo an toàn, {{ BRAND }} từ chối lập thực đơn khi:</p>
+  <ul class="refuse">
+    {% for b in vm.blocked %}<li>{{ b.text }}</li>{% endfor %}
+  </ul>
+  <p class="mt"><b>Khuyến nghị:</b> hãy tham khảo ý kiến bác sĩ hoặc chuyên gia dinh dưỡng để có chế độ ăn phù hợp. Bản demo chỉ hỗ trợ người từ 18 đến 50 tuổi, không mang thai, không cho con bú, không có bệnh mạn tính hoặc tiền sử dị ứng nghiêm trọng.</p>
+  <p class="note mt">Nếu nhập nhầm thông tin của ai đó, sửa lại ở mục "Thành viên trong nhà" rồi lập lại.</p>
+</div></div>

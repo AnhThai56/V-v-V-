@@ -1,0 +1,9 @@
+<div class="chat-msgs" id="chat-msgs">
+  {% for m in msgs %}<div class="bubble {% if m.mine %}me{% endif %}"><span class="small faint">{{ m.who }} · {{ m.created_at|date:"H:i" }}</span><br>{{ m.text }}</div>
+  {% empty %}<p class="muted small">Chưa có tin nhắn. Hãy chào hàng xóm.</p>{% endfor %}
+</div>
+<form class="chat-in" method="post" action="{% url 'community:chat' %}" data-async data-target="#chat" data-scroll="no">{% csrf_token %}
+  <input type="text" id="chat-text" name="text" maxlength="500" autocomplete="off" placeholder="Nhắn cho người quanh bạn" aria-label="Tin nhắn" required>
+  <button class="btn primary" type="submit"><svg class="i"><use href="#i-send"/></svg></button>
+</form>
+<script>(function(){var m=document.getElementById('chat-msgs');if(m)m.scrollTop=m.scrollHeight;})();</script>

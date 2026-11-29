@@ -1,0 +1,1 @@
+web: sh deploy/entrypoint.sh gunicorn config.wsgi:application -c gunicorn.conf.py

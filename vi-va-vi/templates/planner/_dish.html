@@ -1,0 +1,19 @@
+{% load vv %}
+<div class="dlg-in">
+  <div class="dlg-h"><h2 id="dlg-title">{{ d.name }}</h2><button type="button" class="icon-btn" data-close aria-label="Đóng"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="dish-dlg">
+    <img class="dphoto" src="{% dish_photo d.id %}" alt="{{ d.name }}" width="220" height="220">
+    <div>
+      <p class="muted small">{{ role }} · ước tính {{ cost|vnd }}/người</p>
+      <div class="kpis" style="margin-top:8px">
+        <div class="kpi"><b>{{ n.k|num }}</b><span>kcal</span></div><div class="kpi"><b>{{ n.p|num:1 }}</b><span>g đạm</span></div>
+        <div class="kpi"><b>{{ n.f|num:1 }}</b><span>g béo</span></div><div class="kpi"><b>{{ n.c|num:1 }}</b><span>g bột đường</span></div>
+      </div>
+    </div>
+  </div>
+  <h3 style="margin-top:14px">Nguyên liệu cho 1 người</h3>
+  <table class="tbl"><tbody>{% for r in rows %}<tr><td>{{ r.name }}</td><td class="r">{{ r.qty }}</td><td class="r">{{ r.cost|vnd }}</td></tr>{% endfor %}</tbody></table>
+  <h3 style="margin-top:14px">Cách nấu</h3>
+  <p>{{ d.steps }}</p>
+  {% if source %}<p class="note mt">Nguồn công thức: <a href="{{ source }}" target="_blank" rel="noopener noreferrer">{{ source }}</a></p>{% endif %}
+</div>

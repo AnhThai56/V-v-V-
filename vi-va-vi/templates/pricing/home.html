@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load vv %}
+{% block title %}Quản lý giá · {{ BRAND }}{% endblock %}
+{% block content %}
+<div class="stack">
+  <div class="view-head"><div><h1>Quản lý giá</h1>
+    <p>Giá nguyên liệu ở từng nơi bán lấy từ web bằng AI, mỗi giá có nguồn, ngày và trạng thái duyệt. Engine chỉ dùng giá đã duyệt, mới nhất.</p></div>
+    <div>{% if live %}<span class="badge-live">AI thật · {{ AI_ENGINES }}</span>{% else %}<span class="badge-mock">Chưa có khóa AI · chỉ tạo giá mẫu</span>{% endif %}</div></div>
+  {% include "pricing/_nav.html" with sub="home" %}
+
+  <div class="kpis">
+    <div class="kpi"><b>{{ stats.web }}/{{ stats.pairs }}</b><span>giá có nguồn web (AI hoặc nhập tay)</span></div>
+    <div class="kpi"><b>{{ stats.sample }}</b><span>giá còn là giá mẫu</span></div>
+    <div class="kpi"><b>{{ stats.stale }}</b><span>giá quá {{ ps.stale_days }} ngày</span></div>
+    <div class="kpi"><b><a href="{% url 'pricing:queue' %}">{{ stats.pending }}</a></b><span>chờ xác nhận</span></div>
+    <div class="kpi"><b>{% if last_ai %}{{ last_ai|date:"d/m H:i" }}{% else %}chưa có{% endif %}</b><span>lần AI ghi giá gần nhất</span></div>
+  </div>
+  {% if not live %}<div class="flash info">Chưa có khóa DeepSeek: "Làm mới giá" chỉ tạo giá mẫu có nhãn "mẫu", <b>không phải giá lấy từ web</b>. Điền <code>DEEPSEEK_API_KEY</code> vào <code>.env</code> rồi chạy <code>python manage.py ai_check</code> để lấy giá thật.</div>{% endif %}
+
+  <div class="panel"><div class="panel-h"><h2>Làm mới giá từ web</h2><span class="note">mỗi mục: 1 lần tìm, 1 lần đọc trang, 1 lần hỏi mô hình · tối đa {{ max_items }} mục mỗi lượt</span></div>
+    <form class="panel-b form-stack" method="post" action="{% url 'pricing:refresh' %}" data-async data-target="#refresh-out" data-scroll="no">{% csrf_token %}
+      <div class="grid-3">
+        <label class="field"><span>Phạm vi</span><select name="scope">{% for k, v in scopes %}<option value="{{ k }}">{{ v }} ({{ scope_counts|get:k }})</option>{% endfor %}</select></label>
+        <label class="field"><span>Số mục tối đa</span><input type="number" name="limit" min="1" max="{{ max_items }}" value="{% if max_items < 20 %}{{ max_items }}{% else %}20{% endif %}"></label>
+        <label class="field"><span>Ghi giá</span><select name="mode"><option value="{% if ps.auto_apply %}auto{% else %}review{% endif %}" selected>{% if ps.auto_apply %}Tự áp dụng giá có nguồn hợp lệ{% else %}Chờ duyệt hết{% endif %}</option><option value="review">Đưa hết vào hàng chờ duyệt</option><option value="none">Chỉ xem, chưa ghi</option></select></label>
+      </div>
+      <div class="field"><span class="field-label">Nơi bán</span><div class="checks">{% for s in fetchable %}<label class="check"><input type="checkbox" name="sup" value="{{ s.code }}" checked><span>{{ s.name }} <small class="faint">{{ s.site }}</small></span></label>{% endfor %}</div>
+        <span class="hint">Chợ truyền thống không có website nên nhập giá tay ở trang từng nguyên liệu.</span></div>
+      <div><button class="btn primary" type="submit"><svg class="i"><use href="#i-spark"/></svg> Làm mới giá</button></div>
+    </form>
+    <div id="refresh-out" class="panel-b" style="padding-top:0">
+      {% for j in jobs %}{% if forloop.first %}<p class="note">Lượt làm mới gần nhất: {{ j.created_at|date:"d/m H:i" }} · {{ j.get_status_display }}{% if j.result.quotes %} · {{ j.result.quotes|length }} giá{% endif %}</p>{% endif %}{% endfor %}
+    </div>
+  </div>
+
+  <div class="panel"><div class="panel-h"><h2>Bảng phủ giá</h2>
+    <div class="row">
+      <div class="chips">{% for k, v in filters %}<a class="chip {% if show == k %}on{% endif %}" href="?show={{ k }}{% if cat_id %}&amp;cat={{ cat_id }}{% endif %}">{{ v }}</a>{% endfor %}</div>
+      <form method="get" class="inline"><input type="hidden" name="show" value="{{ show }}"><select name="cat" onchange="this.form.submit()" aria-label="Nhóm hàng" style="width:auto;height:28px"><option value="">Mọi nhóm</option>{% for c in cats %}<option value="{{ c.code }}" {% if c.code == cat_id %}selected{% endif %}>{{ c.label }}</option>{% endfor %}</select></form>
+    </div></div>
+    <div class="tbl-wrap"><table class="tbl pmatrix"><thead><tr><th>Nguyên liệu</th>{% for s in sups %}<th class="r">{{ s.name }}{% if not s.site %}<br><small class="faint">nhập tay</small>{% endif %}</th>{% endfor %}</tr></thead><tbody>
+      {% for r in rows %}<tr>
+        <td><a href="{% url 'pricing:ingredient' r.ing.code %}"><b>{{ r.ing.name }}</b></a><br><span class="small faint">{{ r.ing.cat.label }} · /{{ r.unit }}</span></td>
+        {% for c in r.cells %}<td class="pc r {% if c.stale %}stale{% endif %}">
+          {% if c.q %}<b>{{ c.q.price|vnd }}</b><small>{% if c.age == 0 %}hôm nay{% else %}{{ c.age }} ngày{% endif %}
+            {% if c.web %}<span class="dot web" title="Có nguồn web"></span>{% elif c.fetchable %}<span class="dot sample" title="Giá mẫu"></span>{% endif %}
+            {% if c.pending %}<a class="pill warn" href="{% url 'pricing:queue' %}">{{ c.pending }} chờ</a>{% endif %}</small>
+          {% else %}<span class="faint">–</span>{% endif %}</td>{% endfor %}</tr>
+      {% empty %}<tr><td colspan="{{ sups|length|add:1 }}" class="muted">Không có dòng nào khớp bộ lọc.</td></tr>{% endfor %}
+    </tbody></table></div>
+    <p class="note" style="padding:8px 14px"><span class="dot web"></span> có nguồn web · <span class="dot sample"></span> giá mẫu · chữ đỏ: quá {{ ps.stale_days }} ngày.</p>
+  </div>
+</div>
+{% endblock %}

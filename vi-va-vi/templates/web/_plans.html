@@ -1,0 +1,44 @@
+{% load vv %}
+<div class="plans">
+  <div class="plan">
+    <h3>Miễn phí</h3>
+    <div class="price">0đ</div>
+    <ul>
+      <li>Lập thực đơn cơ bản ({{ free.plans_per_month }} thực đơn mỗi tháng, tối đa {{ free.max_days }} ngày)</li>
+      <li>Tính ngân sách</li>
+      <li>Lọc dị ứng cho 1 người</li>
+      <li>Danh sách đi chợ, đặt mua ở siêu thị rẻ nhất</li>
+      <li>Quản lý nguyên liệu cơ bản ({{ free.pantry_items }} món)</li>
+      <li>Một số mẫu thực đơn</li>
+      <li>{{ free.ai_lookups_per_day }} lượt AI tìm giá và công thức mỗi ngày</li>
+    </ul>
+    <a class="btn" href="{% url 'accounts:signup' %}">Bắt đầu miễn phí</a>
+  </div>
+  <div class="plan hot">
+    <h3>Premium <span class="pill">Phổ biến</span></h3>
+    <div class="price">{{ premium_price|vnd }} <small>/ tháng</small></div>
+    <ul>
+      <li>Lập thực đơn không giới hạn hợp lý, tối đa {{ premium.max_days }} ngày</li>
+      <li>Phân tích chi tiêu theo tháng</li>
+      <li>Quản lý thực đơn cho tối đa {{ premium.max_members }} thành viên</li>
+      <li>Tối ưu giá mua nhiều cửa hàng</li>
+      <li>Theo dõi tồn kho và hạn sử dụng nâng cao</li>
+      <li>Cá nhân hóa thực đơn nâng cao</li>
+      <li>Trợ lý AI có trích dẫn, {{ premium.ai_lookups_per_day }} lượt tìm kiếm mỗi ngày</li>
+    </ul>
+    <a class="btn primary" href="{% url 'accounts:upgrade' %}">Nâng cấp Premium</a>
+    <p class="note">Giá giả định cho bản demo.</p>
+  </div>
+  <div class="plan" id="bep-an">
+    <h3>Bếp ăn doanh nghiệp</h3>
+    <div class="price">từ {{ kitchen_from|vnd }} <small>/ tháng</small></div>
+    <ul>
+      <li>Thực đơn cho 50 đến 500 suất mỗi bữa</li>
+      <li>Tính lượng nguyên liệu cần nhập, đơn nhập hàng gộp theo nhà cung cấp</li>
+      <li>Chi phí và dinh dưỡng mỗi suất, so với ngân sách</li>
+      <li>Phù hợp căng-tin trường học, ký túc xá, bếp ăn công nghiệp, tiệm cơm healthy</li>
+    </ul>
+    <a class="btn" href="{% url 'kitchens:home' %}">Dùng thử bếp ăn</a>
+    <p class="note">Theo quy mô: {% for t in kitchen_tiers %}{{ t.label }} {{ t.price_vnd|vnd }}{% if not forloop.last %}, {% endif %}{% endfor %} mỗi tháng (giá giả định). Dùng thử {{ biz.kitchen_trial_days }} ngày.</p>
+  </div>
+</div>

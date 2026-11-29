@@ -1,0 +1,186 @@
+{% load vv %}
+<div class="stack" data-plan="{{ vm.rec.pk }}">
+  <div class="panel"><div class="panel-b row" style="justify-content:space-between;align-items:flex-start">
+    <div>
+      <span class="pill {% if vm.status.tone == 'warn' %}warn{% elif vm.status.tone == 'bad' %}bad{% endif %}">{{ vm.status.label }}</span>
+      <h1 style="margin-top:6px">Thực đơn {{ vm.inp.days }} ngày cho {{ vm.inp.people }} người</h1>
+      <p class="muted small">Ngân sách {{ vm.inp.budget|vnd }} · {{ vm.style }}{% if vm.allergy_names %} · dị ứng: {{ vm.allergy_names|join:", " }}{% endif %}</p>
+    </div>
+    {% if vm.days %}
+    <div class="row">
+      <button type="button" class="btn" data-post="{% url 'planner:reseed' vm.rec.pk %}" data-target="#results">Phương án khác</button>
+      <button type="button" class="btn" data-dialog="{% url 'ai:explain' vm.rec.pk %}"><svg class="i"><use href="#i-spark"/></svg> Vì sao chọn thực đơn này?</button>
+    </div>
+    {% endif %}
+  </div></div>
+
+  {% if auto_started %}<div class="flash info">AI đang tự tìm giá và chọn sản phẩm rẻ nhất ở các nơi bạn chọn. Kết quả hiện ở tab <b>Đi chợ</b> khi xong, thực đơn bên dưới không bị thay đổi.</div>
+  {% elif auto_note %}<div class="flash warning">AI chưa tự so giá được: {{ auto_note }}</div>{% endif %}
+
+  {% if vm.rep_blocked %}
+    {% include "planner/_blocked.html" %}
+  {% elif vm.missing %}
+    <div class="panel"><div class="panel-b">
+      <h2>Dữ liệu hiện chưa đủ để lập thực đơn an toàn</h2>
+      <p class="muted mt">Sau khi loại {{ vm.removed_count }} món theo dị ứng, kiểu ăn và món không thích, không còn đủ món thuộc nhóm: <b>{{ vm.missing|join:", " }}</b>. Hệ thống không đoán mò để tránh đưa ra món không an toàn.</p>
+      <ul class="note" style="margin:10px 0 0;padding-left:18px"><li>Thử bỏ bớt lựa chọn dị ứng hoặc tắt "loại món nhiễm chéo" nếu bạn chắc chắn an toàn.</li><li>Dùng AI tìm thêm công thức phù hợp rồi chờ duyệt: <a href="{% url 'ai:home' %}">Trợ lý AI</a>.</li></ul>
+    </div></div>
+  {% elif not vm.days %}
+    <div class="panel"><div class="panel-b">
+      <h2>Ngân sách chưa đủ cho thực đơn này</h2>
+      <p class="muted mt">Thực đơn rẻ nhất đạt điều kiện (đã trừ đồ có sẵn) cần khoảng <b>{{ vm.min_cash|vnd }}</b> tiền đi chợ, trong khi bạn có {{ vm.inp.budget|vnd }}.</p>
+      <div class="row mt">
+        <button type="button" class="btn primary" data-post="{% url 'planner:budget' vm.rec.pk %}" data-target="#results" data-f-budget="{{ vm.need_budget }}">Tăng ngân sách lên {{ vm.need_budget|vnd }} và lập lại</button>
+        <span class="note">Hoặc giảm số ngày, số bữa, số người ở bên trái.</span>
+      </div>
+    </div></div>
+  {% else %}
+    <div class="kpis">
+      <div class="kpi"><b>{{ vm.stats.purchase|vnd }}</b><span>tiền đi chợ ({% if vm.stats.left >= 0 %}còn dư {{ vm.stats.left|vnd }}{% else %}vượt {{ vm.stats.left|vnd }}{% endif %})</span></div>
+      <div class="kpi"><b>{{ vm.stats.kcal|num }}</b><span>kcal/người/ngày (mục tiêu {{ vm.target.k|num }})</span></div>
+      <div class="kpi"><b>{{ vm.stats.distinct }}</b><span>món khác nhau trong {{ vm.stats.dishes_total }} món an toàn</span></div>
+      <div class="kpi"><b>{{ vm.stats.free|vnd }}</b><span>giá trị đồ có sẵn được dùng</span></div>
+    </div>
+    {% if vm.fallback_min %}<div class="flash warning">Không tìm được thực đơn đa dạng nằm trong ngân sách nên hệ thống dùng thực đơn rẻ nhất, có thể lặp món{% if vm.stats.left > 0 %} (còn dư {{ vm.stats.left|vnd }}, thử "Phương án khác" hoặc tăng ngân sách cho đa dạng hơn){% endif %}.</div>{% endif %}
+    {% if vm.nut.low_protein %}<div class="flash warning">Thiếu đạm: trung bình {{ vm.nut.avg.p|num }} g/ngày so với khoảng {{ vm.nut.target.p|num }} g cần. Thử tăng ngân sách hoặc đổi món mặn.</div>{% endif %}
+
+    <div data-tabs-root>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" class="tab" data-tab="menu" aria-selected="true">Thực đơn</button>
+        <button type="button" role="tab" class="tab" data-tab="nutri" aria-selected="false">Dinh dưỡng</button>
+        <button type="button" role="tab" class="tab" data-tab="money" aria-selected="false">Tài chính</button>
+        <button type="button" role="tab" class="tab" data-tab="shop" aria-selected="false">Đi chợ</button>
+      </div>
+
+      <section data-panel="menu" class="stack mt">
+        {% for day in vm.days %}
+        <div class="panel day">
+          <div class="panel-h"><h2>{{ day.label }}</h2><span class="muted small">{{ day.kcal|num }} kcal/người · {{ day.cost|vnd }}</span></div>
+          {% for meal in day.meals %}
+          <div class="meal">
+            <div class="meal-h"><b>{{ meal.label }}</b><span class="faint small">{{ meal.kcal|num }} kcal · {{ meal.cost|vnd }}</span></div>
+            {% for it in meal.items %}
+            <div class="dish-row">
+              <img class="dthumb" src="{% dish_photo it.code %}" alt="" width="56" height="56" loading="lazy">
+              <div class="dish-t">
+                <button type="button" class="link-btn" data-dialog="{% url 'planner:dish' it.code %}">{{ it.name }}</button>
+                <span class="small faint">{{ it.role_label }}{% if it.scaled %} · khẩu phần ×{{ it.portion }}{% endif %} · {{ it.kcal|num }} kcal · đạm {{ it.protein|num:1 }} g</span>
+              </div>
+              <div class="dish-c num">{{ it.cost|vnd }}</div>
+              <div class="dish-act">
+                <button type="button" class="icon-btn" title="Chọn món khác trong danh sách" data-dialog="{% url 'planner:pick' vm.rec.pk %}?di={{ it.di }}&amp;mi={{ it.mi }}&amp;ii={{ it.ii }}"><svg class="i"><use href="#i-list"/></svg></button>
+                <button type="button" class="icon-btn" title="Đổi nhanh món này" data-post="{% url 'planner:swap' vm.rec.pk %}" data-target="#results" data-f-di="{{ it.di }}" data-f-mi="{{ it.mi }}" data-f-ii="{{ it.ii }}"><svg class="i"><use href="#i-swap"/></svg></button>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+          {% endfor %}
+        </div>
+        {% endfor %}
+      </section>
+
+      <section data-panel="nutri" class="stack mt" hidden>
+        <div class="panel"><div class="panel-h"><h2>Trung bình mỗi người mỗi ngày</h2><span class="note">so với mục tiêu của cả nhà</span></div>
+          <table class="tbl"><thead><tr><th>Chỉ số</th><th class="r">Thực đơn</th><th class="r">Mục tiêu</th><th class="r">Đạt</th></tr></thead><tbody>
+            <tr><td>Năng lượng (kcal)</td><td class="r">{{ vm.nut.avg.k|num }}</td><td class="r">{{ vm.nut.target.k|num }}</td><td class="r">{{ vm.nut.pct.k|num }}%</td></tr>
+            <tr><td>Đạm (g)</td><td class="r">{{ vm.nut.avg.p|num:1 }}</td><td class="r">{{ vm.nut.target.p|num:1 }}</td><td class="r">{{ vm.nut.pct.p|num }}%</td></tr>
+            <tr><td>Béo (g)</td><td class="r">{{ vm.nut.avg.f|num:1 }}</td><td class="r">{{ vm.nut.target.f|num:1 }}</td><td class="r">{{ vm.nut.pct.f|num }}%</td></tr>
+            <tr><td>Bột đường (g)</td><td class="r">{{ vm.nut.avg.c|num:1 }}</td><td class="r">{{ vm.nut.target.c|num:1 }}</td><td class="r">{{ vm.nut.pct.c|num }}%</td></tr>
+            <tr><td>Chất xơ (g)</td><td class="r">{{ vm.nut.avg.fb|num:1 }}</td><td class="r">{{ vm.nut.target.fb|num:1 }}</td><td class="r">{{ vm.nut.pct.fb|num }}%</td></tr>
+          </tbody></table>
+        </div>
+        <div class="cols-2">
+          <div class="panel"><div class="panel-h"><h2>Năng lượng từng ngày</h2></div><div class="panel-b"><div data-vchart="{{ vm.chart.kcal|jsattr }}"></div></div></div>
+          <div class="panel"><div class="panel-h"><h2>Cơ cấu đạm, béo, bột đường</h2></div><div class="panel-b"><div data-vchart="{{ vm.chart.macro|jsattr }}"></div></div></div>
+        </div>
+        <div class="panel"><div class="panel-h"><h2>Từng thành viên</h2><span class="note">nhu cầu tính riêng, khẩu phần chia theo nhu cầu</span></div>
+          <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Người</th><th>Thể trạng</th><th class="r">Nhu cầu</th><th class="r">Khẩu phần</th><th class="r">Ăn thực tế/ngày</th></tr></thead><tbody>
+            {% for m in vm.members %}<tr>
+              <td><b>{{ m.name }}</b><br><span class="small faint">{{ m.age }} tuổi</span></td>
+              <td>BMI {{ m.bmi }} ({{ m.bmi_label }})<br><span class="small faint">{{ m.goal }}{% if m.floor %} · đã áp mức sàn năng lượng{% endif %}</span></td>
+              <td class="r">{{ m.kcal|num }} kcal</td><td class="r">×{{ m.share|num:2 }}</td><td class="r">{{ m.intake|num }} kcal</td></tr>{% endfor %}
+          </tbody></table></div>
+        </div>
+        <p class="note">Công thức: Mifflin-St Jeor, hệ số vận động, điều chỉnh theo mục tiêu. Xem nguồn ở trang <a href="{% url 'web:method' %}">Dữ liệu &amp; phương pháp</a>. Không thay thế tư vấn của bác sĩ hoặc chuyên gia dinh dưỡng.</p>
+      </section>
+
+      <section data-panel="money" class="stack mt" hidden>
+        <div class="kpis">
+          <div class="kpi"><b>{{ vm.money.purchase|vnd }}</b><span>tiền đi chợ thực tế (mua theo gói, bó)</span></div>
+          <div class="kpi"><b>{{ vm.money.consumption|vnd }}</b><span>chi phí nguyên liệu dùng hết</span></div>
+          <div class="kpi"><b>{{ vm.money.free|vnd }}</b><span>đồ có sẵn đã dùng</span></div>
+          <div class="kpi"><b>{{ vm.money.leftoverValue|vnd }}</b><span>nguyên liệu còn dư sau khi nấu</span></div>
+        </div>
+        <div class="cols-2">
+          <div class="panel"><div class="panel-h"><h2>Chi phí từng ngày</h2></div><div class="panel-b"><div data-vchart="{{ vm.chart.cost|jsattr }}"></div></div></div>
+          <div class="panel"><div class="panel-h"><h2>Tiền đi chợ theo nhóm hàng</h2></div><div class="panel-b"><div data-vchart="{{ vm.chart.cats|jsattr }}"></div></div></div>
+        </div>
+        <p class="note">Tiền đi chợ cao hơn chi phí dùng hết {{ vm.money.rounding|vnd }} vì phải mua trọn gói, bó. Phần dư vẫn dùng được cho các bữa sau.</p>
+      </section>
+
+      <section data-panel="shop" class="stack mt" hidden>
+        <div class="panel"><div class="panel-h"><h2>Danh sách đi chợ</h2><span class="num"><b>{{ vm.shop_total|vnd }}</b></span></div>
+          {% for g in vm.shop %}
+          <div class="shop-g"><h3 class="small label" style="padding:8px 14px;background:var(--subtle)">{{ g.label }}</h3>
+            {% for r in g.rows %}
+            <label class="shop-r {% if r.all_in_stock %}stock{% endif %}">
+              <input type="checkbox" {% if r.done %}checked{% endif %} data-post="{% url 'planner:shop_toggle' vm.rec.pk %}" data-target="#shop-null" data-f-ing="{{ r.id }}">
+              <img class="ithumb" src="{% ing_photo r.id %}" alt="" width="28" height="28" loading="lazy">
+              <span class="shop-n">{{ r.name }}<small>{% if r.all_in_stock %}đủ trong tủ ({{ r.need }}){% else %}cần {{ r.need }}{% if r.have %}, có sẵn {{ r.have }}{% endif %}{% if is_premium %} · rẻ nhất: {{ r.best }} ({{ r.unit_label }}){% endif %}{% endif %}</small></span>
+              <span class="shop-b num">{% if r.buy %}mua {{ r.buy }}{% endif %}</span>
+              <span class="shop-c num">{% if r.buy %}{{ r.cost|vnd }}{% endif %}</span>
+            </label>
+            {% endfor %}
+          </div>
+          {% endfor %}
+          <span id="shop-null" hidden></span>
+        </div>
+
+        <div class="panel"><div class="panel-h"><h2>Nên mua ở đâu</h2><span class="note">giá cập nhật từ nguồn, kèm ngày</span></div>
+          <div class="tbl-wrap"><table class="tbl prov"><thead><tr><th>Nơi mua</th><th class="r">Tiền hàng</th><th class="r">Phí giao</th><th class="r">Tổng</th><th>Cập nhật</th></tr></thead><tbody>
+            {% for p in vm.prov.rows %}<tr class="{% if p.best %}hi{% endif %}">
+              <td><b>{{ p.name }}</b> {% if p.best %}<span class="pill">rẻ nhất</span>{% endif %}{% if not p.online %}<br><span class="small faint">không giao hàng, tự đi chợ</span>{% endif %}</td>
+              <td class="r">{{ p.subtotal|vnd }}</td><td class="r">{% if p.online %}{% if p.fee %}{{ p.fee|vnd }}{% else %}miễn phí{% endif %}{% else %}–{% endif %}</td>
+              <td class="r"><b>{{ p.total|vnd }}</b>{% if p.diff %}<br><span class="small faint">+{{ p.diff|vnd }}</span>{% endif %}</td>
+              <td>{% if p.upd == 0 %}hôm nay{% else %}{{ p.upd }} ngày trước{% endif %}</td></tr>{% endfor %}
+          </tbody></table></div>
+          <p class="note" style="padding:8px 14px">Miễn phí giao từ {{ vm.prov.free_ship|vnd }}, dưới mức đó tính {{ vm.prov.fee|vnd }} (giả định). Xếp hạng "rẻ nhất" chỉ dựa trên giá.</p>
+        </div>
+
+        <div class="panel"><div class="panel-b stack">
+          <div><h2>AI so sánh sản phẩm, chọn rẻ nhất</h2>
+            <p class="muted small">Chọn các nơi bán để AI tìm nhiều sản phẩm liên quan (nhiều nhãn hiệu, quy cách) cho các món đắt nhất trong danh sách, lọc bỏ hàng sai loại rồi chọn sản phẩm rẻ nhất theo đơn giá, kèm đường dẫn nguồn. {% if is_premium %}Premium: tối đa 10 món và 4 nơi bán mỗi lần.{% else %}Gói Miễn phí: tối đa 5 món và 2 nơi bán mỗi lần.{% endif %} Mỗi lần so sánh tính 1 lượt AI trong ngày.</p></div>
+          <form class="form-stack" method="post" action="{% url 'ai:compare_plan' vm.rec.pk %}" data-async data-target="#shop-compare" data-scroll="no">{% csrf_token %}
+            <div class="field"><span class="field-label">Nơi bán cần so sánh</span>
+              <div class="checks">{% for p in vm.prov.rows %}{% if p.online and p.site %}<label class="check"><input type="checkbox" name="sup" value="{{ p.id }}" {% if forloop.counter0 < 2 %}checked{% endif %}><span>{{ p.name }}</span></label>{% endif %}{% endfor %}
+                <label class="check"><input type="checkbox" name="own" value="1"><span>Nguồn riêng đã thêm ở <a href="{% url 'ai:home' %}">Trợ lý AI</a></span></label></div></div>
+            <label class="field"><span>Số món đắt nhất cần so sánh</span><select name="n" style="width:auto"><option value="3">3 món</option><option value="5" selected>5 món</option>{% if is_premium %}<option value="8">8 món</option><option value="10">10 món</option>{% endif %}</select></label>
+            <div><button class="btn primary" type="submit"><svg class="i"><use href="#i-spark"/></svg> So sánh và chọn rẻ nhất</button></div>
+          </form>
+          <div id="shop-compare">{% if compare_job %}{% include "ai/_job.html" with job=compare_job can_approve=can_approve applied=compare_job.params.applied %}{% elif compare_prev %}<p class="note">Phương án này chưa được so giá. Lần so giá trước ({{ compare_prev.created_at|date:"H:i d/m" }}) là của một phương án khác, bấm "So sánh và chọn rẻ nhất" để chạy cho phương án này.</p>{% endif %}</div>
+        </div></div>
+
+        <div class="panel"><div class="panel-b stack">
+          <div class="row" style="justify-content:space-between">
+            <div><h2>Đặt mua nhanh</h2>
+              <p class="muted small">Chuyển cả danh sách sang giỏ hàng của <b>{{ vm.prov.single.name }}</b> ({{ vm.prov.single.total|vnd }} gồm phí giao). Bạn vẫn trả đúng giá niêm yết.</p></div>
+            <form method="post" action="{% url 'shopping:order' vm.rec.pk %}">{% csrf_token %}<input type="hidden" name="mode" value="single"><button class="btn primary" type="submit"><svg class="i"><use href="#i-cart"/></svg> Đặt mua phương án rẻ nhất</button></form>
+          </div>
+          {% if vm.split %}
+            {% if is_premium %}
+            <div class="split-box">
+              <div class="row" style="justify-content:space-between"><div><h3>Tối ưu mua nhiều cửa hàng <span class="pill">Premium</span></h3>
+                <p class="muted small">Chia từng món về nơi rẻ nhất: {% for g in vm.split.groups %}{{ g.name }} ({{ g.subtotal|vnd }}){% if not forloop.last %}, {% endif %}{% endfor %}. Tổng {{ vm.split.total|vnd }}{% if vm.split.saving > 0 %}, rẻ hơn mua một nơi {{ vm.split.saving|vnd }}{% else %}, không rẻ hơn mua một nơi nên nên giữ phương án một cửa hàng{% endif %}.</p></div>
+                {% if vm.split.saving > 0 and vm.split.stores > 1 %}<form method="post" action="{% url 'shopping:order' vm.rec.pk %}">{% csrf_token %}<input type="hidden" name="mode" value="split"><button class="btn" type="submit">Đặt mua {{ vm.split.stores }} giỏ</button></form>{% endif %}
+              </div>
+            </div>
+            {% else %}
+            <div class="gate"><p><b>Tối ưu giá mua nhiều cửa hàng</b> chia danh sách về nơi rẻ nhất cho từng món, dành cho Premium.</p><a class="btn primary" href="{% url 'accounts:upgrade' %}">Nâng cấp Premium</a></div>
+            {% endif %}
+          {% endif %}
+          <p class="note">Công khai: khi bạn đặt qua nút này, nhà bán có thể trả {{ BRAND }} một khoản hoa hồng; bạn không mất thêm phí và thứ tự "rẻ nhất" không bị ảnh hưởng. Trong bản demo, giỏ hàng đối tác là mô phỏng.</p>
+        </div></div>
+      </section>
+    </div>
+  {% endif %}
+</div>

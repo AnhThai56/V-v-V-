@@ -1,0 +1,12 @@
+{% load vv %}
+{% if note %}<p class="note" role="status">{{ note }}</p>{% endif %}
+{% if items %}
+<div class="pantry-list">
+  <div class="pi-head"><span>{{ count }} nguyên liệu đang có</span><a href="{% url 'pantry:home' %}">Xem tất cả</a></div>
+  {% for it in items %}
+  <div class="pi"><img class="ithumb" src="{% ing_photo it.ingredient.code %}" alt="" width="24" height="24" loading="lazy">
+    <span class="pi-n">{{ it.ingredient.name }}</span><span class="num small">{{ it.qty|num:1 }}</span><span class="pi-u">{{ it.ingredient.unit }}</span></div>
+  {% endfor %}
+  {% if count > items|length %}<div class="pi-more small faint">… và {{ count|add:"-12" }} loại nữa</div>{% endif %}
+</div>
+{% else %}<p class="pi-empty">Chưa có nguyên liệu nào. Gõ ở ô trên hoặc mở Tủ lạnh để thêm.</p>{% endif %}

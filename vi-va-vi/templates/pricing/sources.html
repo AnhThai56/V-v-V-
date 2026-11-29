@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load vv l10n %}
+{% block title %}Nguồn và cài đặt giá · {{ BRAND }}{% endblock %}
+{% block content %}
+<div class="stack">
+  <div class="view-head"><div><h1>Nguồn và cài đặt</h1><p>Nơi bán AI sẽ tìm giá, tỉ lệ hoa hồng và các ngưỡng kiểm tra giá lấy từ web.</p></div></div>
+  {% include "pricing/_nav.html" with sub="sources" stats=stats %}
+
+  <div class="panel"><div class="panel-h"><h2>Nơi bán</h2><span class="note">AI chỉ tìm trong tên miền ghi ở đây</span></div>
+    {% for s in suppliers %}<form method="post" id="sf{{ s.pk }}">{% csrf_token %}<input type="hidden" name="act" value="supplier"><input type="hidden" name="id" value="{{ s.pk }}"></form>{% endfor %}
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Tên</th><th>Website</th><th>Giao online</th><th class="r">Hoa hồng %</th><th>Giỏ hàng đối tác (tùy chọn)</th><th>Dùng</th><th></th></tr></thead><tbody>
+      {% for s in suppliers %}<tr>
+        <td><input form="sf{{ s.pk }}" type="text" name="name" value="{{ s.name }}" maxlength="80" aria-label="Tên"></td>
+        <td><input form="sf{{ s.pk }}" type="text" name="site" value="{{ s.site }}" placeholder="bachhoaxanh.com" aria-label="Website"></td>
+        <td><input form="sf{{ s.pk }}" type="checkbox" name="online" {% if s.online %}checked{% endif %} aria-label="Giao online"></td>
+        <td class="r"><input form="sf{{ s.pk }}" type="number" step="0.1" min="0" max="30" name="commission" value="{{ rate_pct|get:s.pk|floatformat:"1u" }}" style="width:80px" aria-label="Hoa hồng"></td>
+        <td><input form="sf{{ s.pk }}" type="text" name="cart_url" value="{{ s.cart_url }}" aria-label="Giỏ hàng"></td>
+        <td><input form="sf{{ s.pk }}" type="checkbox" name="active" {% if s.active %}checked{% endif %} aria-label="Đang dùng"></td>
+        <td class="r"><button form="sf{{ s.pk }}" class="btn sm" type="submit">Lưu</button></td></tr>{% endfor %}
+    </tbody></table></div>
+    <form class="panel-b row" method="post">{% csrf_token %}<input type="hidden" name="act" value="new_supplier">
+      <input type="text" name="name" placeholder="Tên nhà bán mới" style="max-width:220px" aria-label="Tên" required>
+      <input type="text" name="site" placeholder="website.vn (để trống nếu chỉ nhập tay)" style="max-width:260px" aria-label="Website">
+      <button class="btn" type="submit">Thêm nhà bán</button></form>
+    <p class="note" style="padding:0 16px 12px">Hoa hồng là giả định cho tới khi có thỏa thuận liên kết thật. Xếp hạng "rẻ nhất" không dùng hoa hồng.</p>
+  </div>
+
+  <div class="panel"><div class="panel-h"><h2>Công cụ tìm và đọc trang</h2><span class="note">DeepSeek luôn là mô hình trích xuất giá</span></div>
+    <div class="panel-b stack">
+      <div class="kpis">
+        <div class="kpi"><b>{% if has_deepseek %}<span class="badge-live">Có khóa</span>{% else %}<span class="badge-mock">Chưa có khóa</span>{% endif %}</b><span>DeepSeek (mô hình, Search, Fetch) · <code>DEEPSEEK_API_KEY</code></span></div>
+        <div class="kpi"><b>{% if has_tavily %}<span class="badge-live">Có khóa</span>{% else %}<span class="badge-mock">Chưa có khóa</span>{% endif %}</b><span>Tavily (Search, Extract), tùy chọn · <code>TAVILY_API_KEY</code></span></div>
+        <div class="kpi"><b>{{ engine_order }}</b><span>thứ tự đang dùng, công cụ sau là dự phòng</span></div>
+      </div>
+      <p class="note">Tavily giới hạn đúng tên miền nhà bán (không phụ thuộc cú pháp site:) và đọc trang dạng Markdown, thường cho kết quả tốt hơn với trang bán hàng. Giá tham khảo: DeepSeek Search/Fetch 0,75 USD mỗi 1.000 lần; Tavily 0,008 USD mỗi credit (Search 1 credit, 5 trang đọc 1 credit; gói Free 1.000 credit mỗi tháng). Khóa chỉ đặt trong file <code>.env</code>, không nhập ở đây.</p>
+    </div>
+  </div>
+
+  <div class="panel"><div class="panel-h"><h2>Kiểm tra giá lấy từ web</h2></div>
+    <form class="panel-b form-stack" method="post">{% csrf_token %}<input type="hidden" name="act" value="settings">
+      <label class="field"><span>{{ ps|verbose:'search_engine' }}</span><select name="search_engine">{% for k, v in engines %}<option value="{{ k }}" {% if k == ps.search_engine %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+      <div class="grid-2">
+        <label class="field"><span>{{ ps|verbose:'min_ratio' }}</span><input type="number" step="0.05" min="0.05" max="1" name="min_ratio" value="{{ ps.min_ratio|unlocalize }}"><span class="hint">Mặc định 0,35: giá AI dưới 35% giá tham chiếu thì chờ xác nhận.</span></label>
+        <label class="field"><span>{{ ps|verbose:'max_ratio' }}</span><input type="number" step="0.1" min="1" max="20" name="max_ratio" value="{{ ps.max_ratio|unlocalize }}"><span class="hint">Mặc định 3: giá AI trên 3 lần giá tham chiếu thì chờ xác nhận.</span></label>
+        <label class="field"><span>{{ ps|verbose:'stale_days' }}</span><input type="number" min="1" max="90" name="stale_days" value="{{ ps.stale_days }}"></label>
+        <label class="field"><span>{{ ps|verbose:'batch_limit' }}</span><input type="number" min="2" max="400" name="batch_limit" value="{{ ps.batch_limit }}"><span class="hint">Mỗi mục dùng 1 lần tìm và 1 lần đọc trang, nên một lượt xử lý tối đa một nửa số này.</span></label>
+      </div>
+      <label class="check"><input type="checkbox" name="auto_apply" {% if ps.auto_apply %}checked{% endif %}><span>Tự áp dụng giá có nguồn hợp lệ (tắt: mọi giá AI chờ nhân viên duyệt)</span></label>
+      <div><button class="btn primary" type="submit">Lưu cài đặt</button></div>
+    </form>
+  </div>
+
+  <div class="panel"><div class="panel-b stack">
+    <h3>Tự động làm mới theo lịch</h3>
+    <p class="muted small">Lệnh dưới đây lấy giá mới cho các mục còn là giá mẫu hoặc quá hạn. Đặt lịch bằng Task Scheduler (Windows) hoặc cron (Linux), ví dụ mỗi đêm.</p>
+    <pre class="code">python manage.py refresh_prices --scope stale --limit 30</pre>
+    <p class="note">{% if live %}Đã có khóa AI: lệnh chạy thật.{% else %}Chưa có khóa AI: lệnh sẽ dừng và không ghi giá mẫu giả làm giá web.{% endif %}</p>
+  </div></div>
+</div>
+{% endblock %}

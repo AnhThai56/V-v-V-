@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Bảng giá · {{ BRAND }}{% endblock %}
+{% block bodyclass %}lp{% endblock %}
+{% block main %}
+<main class="lp">
+  <section>
+    <div class="in">
+      <p class="eyebrow">Bảng giá</p>
+      <h2>Chọn gói phù hợp với bữa cơm của bạn</h2>
+      <p class="lead">Dùng miễn phí để lập thực đơn và đi chợ. Nâng cấp khi cần nhiều thành viên, so giá nhiều cửa hàng hoặc theo dõi hạn dùng.</p>
+      {% include "web/_plans.html" %}
+    </div>
+  </section>
+  <section class="alt">
+    <div class="in">
+      <h2>So sánh chi tiết Miễn phí và Premium</h2>
+      <div class="panel" style="margin-top:20px">
+        <table class="cmp">
+          <thead><tr><th>Miễn phí</th><th>Premium</th></tr></thead>
+          <tbody>{% for a, b in rows %}<tr><td>{{ a }}</td><td>{{ b }}</td></tr>{% endfor %}</tbody>
+        </table>
+      </div>
+      <p class="disclose" style="margin-left:0">Giá trên trang này là giá giả định cho bản demo. Thanh toán trong bản demo là mô phỏng, không trừ tiền thật.</p>
+    </div>
+  </section>
+</main>
+{% endblock %}

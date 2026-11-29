@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load vv %}
+{% block title %}Nâng cấp Premium · {{ BRAND }}{% endblock %}
+{% block content %}
+<div class="page-mid stack">
+  <div class="view-head">
+    <div><h1>Vị và Ví Premium</h1><p>Mở khóa lập thực đơn nhiều thành viên, tối ưu giá nhiều cửa hàng, theo dõi hạn dùng và phân tích chi tiêu theo tháng.</p></div>
+  </div>
+
+  <div class="panel">
+    <table class="cmp">
+      <thead><tr><th>Miễn phí</th><th>Premium</th></tr></thead>
+      <tbody>{% for a, b in rows %}<tr><td>{{ a }}</td><td>{{ b }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <div class="panel-b row" style="justify-content:space-between">
+      <div>
+        <div class="num" style="font-size:24px;font-weight:700">{{ price|vnd }} <small class="faint" style="font-size:13px;font-weight:500">/ tháng ({{ days }} ngày mỗi lần mua)</small></div>
+        <p class="note">Giá giả định để demo. Thanh toán trong bản này là mô phỏng, không trừ tiền thật.</p>
+      </div>
+      {% if profile.is_premium %}
+        <span class="tier-badge premium">Bạn đang dùng Premium{% if profile.premium_until %} đến {{ profile.premium_until|date:"d/m/Y" }}{% endif %}</span>
+      {% else %}
+        <form method="post">{% csrf_token %}<button class="btn primary" type="submit">Nâng cấp (mô phỏng)</button></form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

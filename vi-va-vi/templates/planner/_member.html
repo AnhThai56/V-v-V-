@@ -1,0 +1,34 @@
+<details class="mem" data-member data-idx="{{ idx }}" {% if open %}open{% endif %}>
+  <summary>
+    <span class="mem-t"><b data-mname>{% if m.name %}{{ m.name }}{% else %}Người {{ idx|add:1 }}{% endif %}</b><span data-msum></span></span>
+    <span class="mem-k"><span data-mkcal>–</span><small>kcal/ngày</small></span>
+  </summary>
+  <div class="mem-b">
+    <input type="hidden" name="members" value="{{ idx }}">
+    <label class="field"><span>Tên (tùy chọn)</span><input type="text" name="m{{ idx }}_name" value="{{ m.name }}" maxlength="40" data-f="name"></label>
+    <div class="grid-2">
+      <label class="field"><span>Giới tính</span>
+        <select name="m{{ idx }}_sex" data-f="sex">{% for k, v in sexes.items %}<option value="{{ k }}" {% if k == m.sex %}selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+      </label>
+      <label class="field"><span>Tuổi</span><input type="number" name="m{{ idx }}_age" min="1" max="100" value="{{ m.age }}" data-f="age"></label>
+    </div>
+    <div class="grid-2">
+      <label class="field"><span>Chiều cao (cm)</span><input type="number" name="m{{ idx }}_height" min="100" max="220" value="{{ m.height }}" data-f="height"></label>
+      <label class="field"><span>Cân nặng (kg)</span><input type="number" name="m{{ idx }}_weight" min="20" max="200" value="{{ m.weight }}" data-f="weight"></label>
+    </div>
+    <label class="field"><span>Mức vận động</span>
+      <select name="m{{ idx }}_activity" data-f="activity">{% for a in activities %}<option value="{{ a.id }}" {% if a.id == m.activity %}selected{% endif %}>{{ a.label }}</option>{% endfor %}</select>
+    </label>
+    <label class="field"><span>Mục tiêu cân nặng</span>
+      <select name="m{{ idx }}_goal" data-f="goal">{% for k, v in goals.items %}<option value="{{ k }}" {% if k == m.goal %}selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+    </label>
+    <div class="checks one">
+      <label class="check" data-female><input type="checkbox" name="m{{ idx }}_preg" data-f="preg" {% if m.preg %}checked{% endif %}><span>Đang mang thai</span></label>
+      <label class="check" data-female><input type="checkbox" name="m{{ idx }}_breast" data-f="breast" {% if m.breast %}checked{% endif %}><span>Đang cho con bú</span></label>
+      <label class="check"><input type="checkbox" name="m{{ idx }}_chronic" data-f="chronic" {% if m.chronic %}checked{% endif %}><span>Có bệnh mạn tính (đái tháo đường, bệnh thận...)</span></label>
+      <label class="check"><input type="checkbox" name="m{{ idx }}_severe" data-f="severe" {% if m.severe %}checked{% endif %}><span>Từng dị ứng nghiêm trọng</span></label>
+    </div>
+    <div class="mem-issue" data-mwarn></div>
+    <button type="button" class="link-btn small mem-del" data-mdel>Xóa thành viên này</button>
+  </div>
+</details>

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load vv %}
+{% block title %}Chi tiêu theo tháng · {{ BRAND }}{% endblock %}
+{% block content %}
+<div class="stack page-mid">
+  <div class="view-head"><div><h1>Chi tiêu theo tháng</h1><p>Tổng hợp tiền đi chợ theo các thực đơn bạn đã lập và đơn đã đặt.</p></div></div>
+  {% if not limits.monthly_analytics %}
+    <div class="gate"><p><b>Phân tích chi tiêu theo tháng</b> dành cho Premium: xem mỗi tháng lập bao nhiêu thực đơn, tiền đi chợ so với ngân sách, và số tiền đã đặt qua siêu thị.</p><a class="btn primary" href="{% url 'accounts:upgrade' %}">Nâng cấp Premium</a></div>
+  {% else %}
+    <div class="kpis"><div class="kpi"><b>{{ total_planned|vnd }}</b><span>tiền đi chợ theo thực đơn</span></div><div class="kpi"><b>{{ total_ordered|vnd }}</b><span>đã đặt qua siêu thị</span></div><div class="kpi"><b>{{ rows|length }}</b><span>tháng có dữ liệu</span></div></div>
+    {% if chart %}<div class="panel"><div class="panel-h"><h2>Tiền đi chợ mỗi tháng</h2></div><div class="panel-b"><div data-vchart="{{ chart|jsattr }}"></div></div></div>{% endif %}
+    <div class="panel"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Tháng</th><th class="r">Thực đơn</th><th class="r">Ngân sách</th><th class="r">Tiền đi chợ</th><th class="r">Chênh lệch</th><th class="r">Đã đặt</th></tr></thead><tbody>
+      {% for r in rows %}<tr><td>{{ r.label }}</td><td class="r">{{ r.plans }}</td><td class="r">{{ r.budget|vnd }}</td><td class="r">{{ r.planned|vnd }}</td><td class="r">{{ r.left|vnd }}</td><td class="r">{{ r.ordered|vnd }}</td></tr>
+      {% empty %}<tr><td colspan="6" class="muted">Chưa có dữ liệu. Hãy lập vài thực đơn.</td></tr>{% endfor %}
+    </tbody></table></div></div>
+  {% endif %}
+</div>
+{% endblock %}

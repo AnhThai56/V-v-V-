@@ -1,0 +1,7 @@
+<div class="tabs" role="tablist" style="margin-bottom:14px">
+  <a class="tab" href="{% url 'pricing:home' %}" aria-selected="{% if sub == 'home' %}true{% else %}false{% endif %}">Tổng quan giá</a>
+  <a class="tab" href="{% url 'pricing:queue' %}" aria-selected="{% if sub == 'queue' %}true{% else %}false{% endif %}">Chờ duyệt{% if stats.pending %} ({{ stats.pending }}){% endif %}</a>
+  <a class="tab" href="{% url 'pricing:sources' %}" aria-selected="{% if sub == 'sources' %}true{% else %}false{% endif %}">Nguồn và cài đặt</a>
+  <a class="tab" href="{% url 'pricing:plans' %}" aria-selected="{% if sub == 'plans' %}true{% else %}false{% endif %}">Gói và hạn mức</a>
+  <a class="tab" href="/quan-tri/catalog/pricequote/">Tất cả báo giá (admin)</a>
+</div>

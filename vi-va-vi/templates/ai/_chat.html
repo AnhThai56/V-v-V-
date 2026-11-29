@@ -1,0 +1,12 @@
+<div class="chat-msgs" id="ai-msgs">
+  {% for t in turns %}
+  <div class="bubble {% if t.role == 'user' %}me{% endif %}">{{ t.content }}
+    {% if t.sources %}<ul class="src-list">{% for s in t.sources %}<li>{% if s.url %}<a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.title|default:s.url }}</a>{% else %}<span class="faint">Nguồn: {{ s.title }}</span>{% endif %}</li>{% endfor %}</ul>{% endif %}
+    {% if t.refused %}<br><span class="pill bad">chuyển bác sĩ</span>{% endif %}</div>
+  {% empty %}<p class="muted small">Hỏi về cách bảo quản, giá ở các nơi bán hoặc thực đơn của bạn. Câu hỏi về sức khỏe sẽ được chuyển cho bác sĩ.</p>{% endfor %}
+</div>
+<form class="chat-in" method="post" action="{% url 'ai:chat' %}" data-async data-target="#ai-chat" data-scroll="no">{% csrf_token %}
+  <input type="text" name="text" maxlength="500" autocomplete="off" placeholder="Ví dụ: Rau muống bảo quản được bao lâu?" aria-label="Câu hỏi" required>
+  <button class="btn primary" type="submit"><svg class="i"><use href="#i-send"/></svg></button>
+</form>
+<p class="note" style="padding:0 12px 10px">{% if live %}<span class="badge-live">AI thật</span>{% else %}<span class="badge-mock">Dữ liệu mẫu</span>{% endif %} Còn {{ chat_quota.left }}/{{ chat_quota.limit }} lượt hôm nay.</p>

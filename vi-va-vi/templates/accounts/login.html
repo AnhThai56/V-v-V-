@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Đăng nhập · {{ BRAND }}{% endblock %}
+{% block content %}
+<div class="page-narrow">
+  <div class="panel">
+    <div class="panel-h"><h1>Đăng nhập</h1></div>
+    <form class="panel-b form-stack" method="post">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<ul class="errorlist">{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      <label class="field"><span>Tên đăng nhập</span>{{ form.username }}</label>
+      <label class="field"><span>Mật khẩu</span>{{ form.password }}</label>
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="btn primary" type="submit">Đăng nhập</button>
+      <p class="note">Chưa có tài khoản? <a href="{% url 'accounts:signup' %}">Đăng ký miễn phí</a> · <a href="{% url 'accounts:password_reset' %}">Quên mật khẩu?</a></p>
+    </form>
+  </div>
+
+  {% if DEMO_MODE %}
+  <div class="demo-box">
+    <b>Dùng thử nhanh (không cần mật khẩu)</b>
+    <p class="note">Ba tài khoản mẫu để xem khác biệt giữa các gói.</p>
+    <div class="row">
+      {% for role, label in demo_roles %}
+        <form method="post" action="{% url 'accounts:demo' role %}" class="inline">{% csrf_token %}<button class="btn sm" type="submit">{{ label }}</button></form>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

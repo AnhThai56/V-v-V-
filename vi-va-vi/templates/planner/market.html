@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load vv %}
+{% block title %}Thị trường · {{ BRAND }}{% endblock %}
+{% block content %}
+<div class="stack">
+  <div class="view-head"><div><h1>Thị trường thực phẩm</h1>
+    <p>Tin giá cả, mùa vụ và an toàn thực phẩm. Khi bật, biến động giá được đưa vào bước tối ưu để thực đơn nghiêng về nguyên liệu đang rẻ.</p></div>
+    <div class="row"><a class="btn {% if use_market %}primary{% endif %}" href="?market=1">Áp dụng biến động giá</a><a class="btn {% if not use_market %}primary{% endif %}" href="?market=0">Giá gốc</a></div></div>
+  <div class="cols-2">
+    <div class="stack">
+      {% for n in news %}<div class="panel"><div class="panel-b"><div class="row" style="justify-content:space-between"><span class="pill {% if n.tone == 'warn' %}warn{% elif n.tone == 'gray' %}gray{% endif %}">{{ n.tag }}</span><span class="faint small">{{ n.daysAgo }} ngày trước</span></div>
+        <h3 style="margin-top:6px">{{ n.title }}</h3><p class="muted small" style="margin-top:4px">{{ n.body }}</p>
+        {% if n.pct %}<p class="small" style="margin-top:6px"><b>{% if n.pct > 0 %}+{% endif %}{{ n.pct|num }}%</b> · {{ n.names|join:", " }}</p>{% endif %}</div></div>{% endfor %}
+    </div>
+    <div class="stack">
+      {% if chart %}<div class="panel"><div class="panel-h"><h2>Biến động giá 8 tuần</h2><span class="note">minh họa</span></div><div class="panel-b"><div data-vchart="{{ chart|jsattr }}"></div></div></div>{% endif %}
+      <div class="panel"><div class="panel-h"><h2>Giá theo nơi bán</h2><span class="note">kèm ngày cập nhật</span></div>
+        <div class="tbl-wrap" style="max-height:520px;overflow:auto"><table class="tbl"><thead><tr><th>Nguyên liệu</th><th class="r">Rẻ nhất</th><th>Nơi</th><th class="r">Biến động</th></tr></thead><tbody>
+          {% for r in rows %}<tr><td>{{ r.name }}<br><span class="small faint">/{{ r.unit }}</span></td><td class="r">{{ r.best_price|vnd }}</td>
+            <td>{{ r.best }}<br><span class="small faint">{% for q in r.quotes %}{% if q.best %}{% if q.upd == 0 %}hôm nay{% else %}{{ q.upd }} ngày trước{% endif %}{% if q.kind == 'ai' %} · AI{% endif %}{% endif %}{% endfor %}</span></td>
+            <td class="r">{% if r.change %}{% if r.change > 0 %}+{% endif %}{{ r.change|num:1 }}%{% else %}–{% endif %}</td></tr>{% endfor %}
+        </tbody></table></div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

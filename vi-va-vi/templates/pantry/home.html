@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load vv l10n %}
+{% block title %}Tủ lạnh · {{ BRAND }}{% endblock %}
+{% block content %}
+<div class="stack">
+  <div class="view-head">
+    <div><h1>Tủ lạnh</h1>
+      <p>Nguyên liệu ở đây là "nguyên liệu sẵn có" khi lập thực đơn: được trừ khỏi tiền đi chợ, đồ sắp hết hạn được nấu trước. {{ count }}/{{ limits.pantry_items }} loại.</p></div>
+    <form method="post" action="{% url 'pantry:sample' %}" class="inline">{% csrf_token %}<button class="btn" type="submit" data-confirm="Thay toàn bộ tủ lạnh bằng dữ liệu mẫu?">Khôi phục dữ liệu mẫu</button></form>
+  </div>
+
+  {% if not limits.expiry_tracking %}
+  <div class="gate"><p><b>Theo dõi tồn kho và hạn sử dụng nâng cao</b> (cảnh báo hết hạn, gợi ý món dùng trước) dành cho Premium. Gói {{ limits.label }} quản lý danh sách nguyên liệu cơ bản.</p><a class="btn primary" href="{% url 'accounts:upgrade' %}">Nâng cấp Premium</a></div>
+  {% elif urgent %}
+  <div class="panel"><div class="panel-h"><h2>Cần dùng sớm</h2><span class="note">{{ urgent|length }} nguyên liệu sắp hết hạn</span></div>
+    <div class="panel-b">
+      <div class="chips">{% for r in urgent %}<span class="chip">{{ r.ing.name }} · {% if r.status.left <= 0 %}hết hạn hôm nay{% else %}còn {{ r.status.left }} ngày{% endif %}</span>{% endfor %}</div>
+      {% if ideas %}<p class="note mt">Gợi ý món dùng được:</p>
+      <div class="chips mt">{% for i in ideas %}<button type="button" class="chip" data-dialog="{% url 'planner:dish' i.dish.id %}">{{ i.dish.name }} <small>({{ i.uses|join:", " }})</small></button>{% endfor %}</div>{% endif %}
+    </div></div>
+  {% endif %}
+
+  <div class="panel"><div class="panel-h"><h2>Thêm nguyên liệu</h2></div>
+    <form class="panel-b row" method="post" action="{% url 'pantry:add' %}">{% csrf_token %}
+      <select name="ing" aria-label="Nguyên liệu" style="max-width:240px" required>
+        <option value="">Chọn nguyên liệu</option>
+        {% for label, ings in groups %}<optgroup label="{{ label }}">{% for i in ings %}<option value="{{ i.id }}">{{ i.name }} ({{ i.u }})</option>{% endfor %}</optgroup>{% endfor %}
+      </select>
+      <input type="number" name="qty" min="0" step="any" placeholder="Số lượng" aria-label="Số lượng" style="width:110px" required>
+      <input type="date" name="added" value="{{ today|date:'Y-m-d' }}" aria-label="Ngày mua" style="width:150px">
+      <button class="btn primary" type="submit">Thêm</button>
+    </form>
+    <p class="note" style="padding:0 16px 12px">Số lượng theo đơn vị gốc: gam, ml hoặc cái. Có thể gõ nhanh câu tự nhiên ở trang <a href="{% url 'planner:home' %}">Lập thực đơn</a>.</p>
+  </div>
+
+  <div class="panel">
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>Nguyên liệu</th><th class="r">Số lượng</th><th>Nơi cất</th><th>Ngày mua</th><th>Hạn dùng ước tính</th><th></th></tr></thead>
+      <tbody>
+      {% for r in rows %}
+        <tr>
+          <td><img class="ithumb" src="{% ing_photo r.ing.id %}" alt="" width="28" height="28" loading="lazy"> {{ r.ing.name }}</td>
+          <td class="r"><form method="post" action="{% url 'pantry:update' r.obj.pk %}" class="inline-edit">{% csrf_token %}<input type="number" name="qty" value="{{ r.obj.qty|unlocalize }}" step="any" min="0" aria-label="Số lượng {{ r.ing.name }}"> <span class="faint small">{{ r.u }}</span></form></td>
+          <td>{{ loc_label|get:r.obj.loc }}</td>
+          <td>{{ r.obj.added|date:"d/m/Y" }}</td>
+          <td>{% if limits.expiry_tracking %}
+                <span class="pill {% if r.status.id == 'het' %}bad{% elif r.status.id == 'gap' or r.status.id == 'som' %}warn{% endif %}">{{ r.status.label }}</span>
+                <span class="small faint">{{ r.expiry|date:"d/m" }}</span>
+              {% else %}<span class="lock"><svg class="i"><use href="#i-lock"/></svg>Premium</span>{% endif %}</td>
+          <td class="r"><form method="post" action="{% url 'pantry:delete' r.obj.pk %}" class="inline">{% csrf_token %}<button class="icon-btn" type="submit" aria-label="Xóa {{ r.ing.name }}"><svg class="i"><use href="#i-trash"/></svg></button></form></td>
+        </tr>
+      {% empty %}<tr><td colspan="6" class="muted">Tủ lạnh đang trống.</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="panel"><div class="panel-b">
+    <h3>Kết nối ứng dụng tủ lạnh và siêu thị (hướng phát triển)</h3>
+    <p class="muted small mt">Tủ lạnh hiện nhập tay. Khi liên kết được với website và ứng dụng của siêu thị, nguyên liệu sẽ tự vào tủ sau mỗi đơn hàng, và AI nhận diện ảnh tủ lạnh có thể được thêm. Phần này chưa có trong bản demo.</p>
+  </div></div>
+</div>
+{% endblock %}

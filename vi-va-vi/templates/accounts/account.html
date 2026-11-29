@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load vv %}
+{% block title %}Tài khoản · {{ BRAND }}{% endblock %}
+{% block content %}
+<div class="page-mid stack">
+  <div class="view-head">
+    <div><h1>Tài khoản</h1><p>{{ user.get_username }}{% if user.email %} · {{ user.email }}{% endif %}</p></div>
+    {% if profile.is_premium %}
+      <span class="tier-badge premium">Premium{% if profile.premium_until %} đến {{ profile.premium_until|date:"d/m/Y" }}{% endif %}</span>
+    {% else %}
+      <a class="btn primary" href="{% url 'accounts:upgrade' %}">Nâng cấp Premium</a>
+    {% endif %}
+  </div>
+
+  <div class="panel">
+    <div class="panel-h"><h2>Hạn mức gói {{ limits.label }}</h2></div>
+    <div class="panel-b stack">
+      {% for label, q in meters %}
+      <div class="meter">
+        <div class="meter-t"><span>{{ label }}</span><span class="num">{{ q.used }} / {{ q.limit }}</span></div>
+        <div class="meter-b"><i class="{% if not q.ok %}full{% endif %}" style="width: {% widthratio q.used q.limit 100 %}%"></i></div>
+      </div>
+      {% endfor %}
+      <ul class="note" style="margin:0;padding-left:16px">
+        <li>Tối đa {{ limits.max_days }} ngày cho mỗi thực đơn, {{ limits.max_members }} thành viên trong một hộ.</li>
+        <li>Tủ lạnh lưu tối đa {{ limits.pantry_items }} nguyên liệu.</li>
+      </ul>
+    </div>
+  </div>
+
+  {% if profile.is_premium %}
+  <form method="post" action="{% url 'accounts:upgrade' %}" class="inline">{% csrf_token %}
+    <input type="hidden" name="action" value="cancel">
+    <button class="btn" type="submit">Hủy Premium</button>
+  </form>
+  {% endif %}
+
+  {% if payments %}
+  <div class="panel">
+    <div class="panel-h"><h2>Lịch sử thanh toán (mô phỏng)</h2></div>
+    <table class="tbl">
+      <thead><tr><th>Ngày</th><th>Gói</th><th class="r">Số tiền</th></tr></thead>
+      <tbody>{% for p in payments %}<tr><td>{{ p.created_at|date:"d/m/Y H:i" }}</td><td>{{ p.product }}</td><td class="r">{{ p.amount_vnd|vnd }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

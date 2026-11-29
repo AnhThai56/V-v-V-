@@ -1,0 +1,10 @@
+<div class="panel"><div class="panel-b">
+  <div class="gate">
+    <div>
+      <h2>Vượt giới hạn của gói {{ limits.label }}</h2>
+      <ul style="margin:6px 0 0;padding-left:18px">{% for h in hits %}<li>{{ h.text }}</li>{% endfor %}</ul>
+    </div>
+    {% if not is_premium %}<a class="btn primary" href="{% url 'accounts:upgrade' %}">Nâng cấp Premium</a>{% endif %}
+  </div>
+  <p class="note mt">Hãy điều chỉnh thông tin ở bên trái rồi lập lại.</p>
+</div></div>

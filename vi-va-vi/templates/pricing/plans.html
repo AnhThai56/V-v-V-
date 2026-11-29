@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load vv %}
+{% block title %}Gói và hạn mức · {{ BRAND }}{% endblock %}
+{% block content %}
+<div class="stack">
+  <div class="view-head"><div><h1>Gói và hạn mức</h1>
+    <p>Giá gói, hạn mức từng gói, gói bếp ăn và quy tắc giao hàng. Lưu xong có hiệu lực ngay trên trang giá, trang nâng cấp, lập thực đơn và đặt mua. Các số hiện tại là giả định để demo.</p></div>
+    <a class="btn" href="{% url 'web:pricing' %}" target="_blank" rel="noopener">Xem trang bảng giá</a></div>
+  {% include "pricing/_nav.html" with sub="plans" stats=stats %}
+
+  <div class="cols-2">
+    {% for p in plans %}
+    <form class="panel" method="post">{% csrf_token %}<input type="hidden" name="act" value="plan"><input type="hidden" name="key" value="{{ p.cfg.key }}">
+      <div class="panel-h"><h2>Gói {{ p.cfg.label }}</h2><span class="note">mã {{ p.cfg.key }}</span></div>
+      <div class="panel-b form-stack">
+        <label class="field"><span>Tên gói</span><input type="text" name="label" value="{{ p.cfg.label }}" maxlength="40"></label>
+        <div class="grid-2">{% for n in p.nums %}<label class="field"><span>{{ n.label }}</span><input type="number" name="{{ n.f }}" value="{{ n.value }}" min="0"></label>{% endfor %}</div>
+        <div class="checks one">{% for b in p.bools %}<label class="check"><input type="checkbox" name="{{ b.f }}" {% if b.value %}checked{% endif %}><span>{{ b.label }}</span></label>{% endfor %}</div>
+        <div><button class="btn primary" type="submit">Lưu gói {{ p.cfg.label }}</button></div>
+      </div>
+    </form>
+    {% endfor %}
+  </div>
+
+  <div class="cols-2">
+    <form class="panel" method="post">{% csrf_token %}<input type="hidden" name="act" value="kitchen">
+      <div class="panel-h"><h2>Gói bếp ăn theo quy mô</h2><span class="note">50 đến 500 suất mỗi bữa</span></div>
+      <table class="tbl"><thead><tr><th>Gói</th><th class="r">Từ (suất)</th><th class="r">Đến (suất)</th><th class="r">Giá mỗi tháng (đ)</th></tr></thead><tbody>
+        {% for k in kitchen %}<tr><td><b>{{ k.key }}</b></td><td class="r">{{ k.min_portions }}</td>
+          <td class="r"><input type="number" name="max_{{ k.key }}" value="{{ k.max_portions }}" min="51" max="500" style="width:90px;text-align:right"></td>
+          <td class="r"><input type="number" name="price_{{ k.key }}" value="{{ k.price_vnd }}" min="0" style="width:130px;text-align:right"></td></tr>{% endfor %}
+      </tbody></table>
+      <div class="panel-b"><button class="btn primary" type="submit">Lưu gói bếp ăn</button>
+        <p class="note" style="margin-top:8px">Số suất tối đa phải tăng dần và gói cuối là 500 suất.</p></div>
+    </form>
+    <form class="panel" method="post">{% csrf_token %}<input type="hidden" name="act" value="business">
+      <div class="panel-h"><h2>Quy tắc kinh doanh</h2></div>
+      <div class="panel-b form-stack">
+        {% for b in biz %}<label class="field"><span>{{ b.label }}</span><input type="number" name="{{ b.f }}" value="{{ b.value }}" min="0"></label>{% endfor %}
+        <div><button class="btn primary" type="submit">Lưu quy tắc</button></div>
+        <p class="note">Hoa hồng từng nhà bán đặt ở tab "Nguồn và cài đặt". Thanh toán vẫn là mô phỏng cho tới khi nối cổng thanh toán thật.</p>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

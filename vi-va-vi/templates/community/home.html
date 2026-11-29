@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Cộng đồng · {{ BRAND }}{% endblock %}
+{% block content %}
+<div class="stack">
+  <div class="view-head"><div><h1>Cộng đồng quanh bạn</h1><p>Pass lại hoặc tặng nguyên liệu dư cho người ở gần, gom đơn mua chung, hỏi mẹo nấu ăn và bảo quản. Khoảng cách và người trả lời trong bản demo là mô phỏng.</p></div></div>
+  <div class="cols-2">
+    <div class="stack">
+      <div class="panel"><div class="panel-h"><h2>Đăng tin</h2></div>
+        <form class="panel-b form-stack" method="post" action="{% url 'community:post' %}" data-async data-target="#posts" data-scroll="no">{% csrf_token %}
+          <div class="row"><select name="type" aria-label="Loại tin" style="width:auto">{% for k, v in types %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></div>
+          <textarea name="text" rows="2" maxlength="500" placeholder="Ví dụ: Nhà mình dư 6 quả trứng gà, pass lại 15k." required></textarea>
+          <button class="btn primary" type="submit">Đăng</button>
+        </form>
+      </div>
+      <div class="chips">
+        <a class="chip {% if not kind %}on{% endif %}" href="{% url 'community:home' %}">Tất cả</a>
+        {% for k, v in types %}<a class="chip {% if kind == k %}on{% endif %}" href="?loai={{ k }}">{{ v }}</a>{% endfor %}
+      </div>
+      <div id="posts">{% include "community/_posts.html" %}</div>
+    </div>
+    <div class="panel chat-box"><div class="panel-h"><h2>Trò chuyện quanh bạn</h2><span class="note">{% if district %}{{ district }}{% else %}khu vực của bạn{% endif %} · mô phỏng</span></div>
+      <div id="chat">{% include "community/_chat.html" %}</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

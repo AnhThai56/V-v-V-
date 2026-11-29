@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load vv %}
+{% block title %}{{ k.name }} · {{ BRAND }}{% endblock %}
+{% block content %}
+<div class="stack">
+  <div class="view-head"><div><h1>{{ k.name }}</h1>
+    <p>{{ k.get_kind_display }} · {{ k.portions }} suất/bữa × {{ k.meals_per_day }} bữa · {{ k.days }} ngày · ngân sách {{ k.budget_per_portion|vnd }}/suất · {{ k.kcal_per_portion }} kcal/bữa chính</p></div>
+    <a class="btn" href="{% url 'kitchens:home' %}">Tất cả bếp</a></div>
+
+  <div class="panel"><div class="panel-b row" style="justify-content:space-between">
+    <div>{% if active %}<span class="pill">Gói còn hạn đến {{ k.subscribed_until|date:"d/m/Y" }}</span>{% else %}<span class="pill bad">Gói đã hết hạn</span>{% endif %}
+      <span class="note"> Gói {{ tiers|get:k.tier }}: {{ tier_price|vnd }}/tháng (giả định)</span></div>
+    <div class="row">
+      <form method="post" action="{% url 'kitchens:subscribe' k.pk %}" class="inline">{% csrf_token %}<button class="btn" type="submit">Gia hạn {{ days }} ngày (mô phỏng)</button></form>
+      {% if k.kind == 'school' %}
+      <form method="post" action="{% url 'kitchens:sign' k.pk %}" class="inline">{% csrf_token %}<input type="hidden" name="signed" value="{% if k.nutritionist_signed %}0{% else %}1{% endif %}">
+        <button class="btn" type="submit">{% if k.nutritionist_signed %}Chuyên gia đã duyệt (bỏ duyệt){% else %}Đánh dấu chuyên gia dinh dưỡng đã duyệt{% endif %}</button></form>
+      {% endif %}
+      <form method="post" action="{% url 'kitchens:plan' k.pk %}" class="inline">{% csrf_token %}<button class="btn primary" type="submit">Lập thực đơn chu kỳ</button></form>
+      {% if vm %}<form method="post" action="{% url 'kitchens:plan' k.pk %}" class="inline">{% csrf_token %}<input type="hidden" name="again" value="1"><button class="btn" type="submit">Phương án khác</button></form>{% endif %}
+    </div>
+  </div></div>
+  {% if k.kind == 'school' and not k.nutritionist_signed %}<div class="flash warning">Với căng-tin trường học, thực đơn cần chuyên gia dinh dưỡng duyệt trước khi áp dụng cho học sinh. Hệ thống không thay thế bước này.</div>{% endif %}
+
+  {% if not vm %}
+    <div class="panel"><div class="panel-b"><p class="muted">Chưa có thực đơn. Bấm <b>Lập thực đơn chu kỳ</b> để tạo thực đơn {{ k.days }} ngày cho {{ k.portions }} suất.</p></div></div>
+  {% elif vm.status != 'ok' %}
+    <div class="panel"><div class="panel-b"><h2>{% if vm.status == 'missing' %}Dữ liệu hiện chưa đủ{% else %}Ngân sách chưa đủ{% endif %}</h2>
+      <p class="muted mt">{% if vm.status == 'missing' %}Sau khi loại món theo dị ứng và kiểu ăn của bếp, không đủ món an toàn để lập thực đơn.{% else %}Cần khoảng {{ vm.min_cash|vnd }} cho cả chu kỳ ở mức thấp nhất; hãy tăng ngân sách mỗi suất.{% endif %}</p></div></div>
+  {% else %}
+    <div class="kpis">
+      <div class="kpi"><b>{{ vm.cost_per_portion|vnd }}</b><span>chi phí nguyên liệu mỗi suất (ngân sách {{ vm.budget_per_portion|vnd }})</span></div>
+      <div class="kpi"><b>{{ vm.purchase|vnd }}</b><span>tiền nhập hàng cả chu kỳ</span></div>
+      <div class="kpi"><b>{{ vm.kcal_main|num }}</b><span>kcal mỗi bữa chính (mục tiêu {{ k.kcal_per_portion }})</span></div>
+      <div class="kpi"><b>{{ vm.order_saving|vnd }}</b><span>tiết kiệm khi nhập từng món ở nơi rẻ nhất (so với giá trung bình các nơi)</span></div>
+    </div>
+    <div class="panel"><div class="panel-h"><h2>Thực đơn {{ vm.inp.days }} ngày</h2><span class="note">mỗi suất, nấu cho {{ vm.portions }} suất</span></div>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ngày</th><th>Bữa</th><th>Món</th><th class="r">kcal</th><th class="r">Chi phí/suất</th></tr></thead><tbody>
+        {% for d in vm.days %}{% for m in d.meals %}<tr>{% if forloop.first %}<td rowspan="{{ d.meals|length }}"><b>{{ d.label }}</b></td>{% endif %}<td>{{ m.label }}</td>
+          <td>{% for it in m.items %}<button type="button" class="link-btn" data-dialog="{% url 'planner:dish' it.code %}">{{ it.name }}</button>{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+          <td class="r">{{ m.kcal|num }}</td><td class="r">{{ m.cost_portion|vnd }}</td></tr>{% endfor %}{% endfor %}
+      </tbody></table></div></div>
+    <div class="panel"><div class="panel-h"><h2>Đơn nhập hàng gộp theo nhà cung cấp</h2>
+      <a class="btn sm" href="{% url 'kitchens:csv' k.pk vm.plan.pk %}">Tải CSV</a></div>
+      {% for o in vm.orders %}
+      <div class="shop-g"><h3 class="small label" style="padding:8px 14px;background:var(--subtle)">{{ o.name }} · {{ o.subtotal|vnd }}</h3>
+        <table class="tbl"><tbody>{% for r in o.rows %}<tr><td>{{ r.name }} <span class="faint small">({{ r.cat }})</span></td><td class="r">{{ r.qty }}</td><td class="r">{{ r.price|vnd }}</td></tr>{% endfor %}</tbody></table></div>
+      {% endfor %}
+      <p class="note" style="padding:8px 14px">Giá lấy theo bảng giá mô phỏng hoặc báo giá AI có nguồn; bếp lớn nên hỏi giá sỉ trực tiếp nhà cung cấp.</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
